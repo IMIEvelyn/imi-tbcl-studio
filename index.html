@@ -1658,7 +1658,6 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
 目的（想達到的目標） vs 目的地（要去的地方）`;
 
       const STORAGE_KEYS = {
-        apiKey: 'imi_tbcl_gemini_api_key',
         model: 'imi_tbcl_gemini_model',
         modelsCache: 'imi_tbcl_models_cache',
         fontSize: 'imi_tbcl_font_size',
@@ -1667,6 +1666,7 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
       const MAX_HISTORY = 10;
 
       let currentMarkdown = '';
+      let sessionApiKey = '';
       let currentAbortController = null;
       let timerInterval = null;
       let apiPanelExpanded = true;
