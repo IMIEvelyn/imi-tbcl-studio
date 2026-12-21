@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TBCL 三軌真實對比與競賽查核面板 (2026 修訂版)</title>
+  <style>
+    :root {
+      --navy: #1f3354;
+      --navy-soft: #2e4873;
+      --gold: #c69c53;
+      --gold-bg: #f9f3e6;
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --border: #dce2ec;
+      --text: #1f2937;
+      --muted: #64748b;
+      --ok: #1f6f54;
+      --ok-bg: #e7f4ef;
+      --warn: #a15c07;
+      --warn-bg: #fef3e2;
+      --out: #9f2d2d;
+      --out-bg: #fdecec;
+      --hl: #ffe58f;
+      --hl-active: #faad14;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(31, 51, 84, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--navy-soft));
+      color: #fff;
+      padding: 18px 24px;
+      border-bottom: 4px solid var(--gold);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+    }
+    header p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: #d6e0f0;
+    }
+    .db-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.12);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+    .db-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #f59e0b;
+      display: inline-block;
+    }
+    .db-dot.ready { background: #22c55e; }
+    .db-dot.err { background: #ef4444; }
+
+    .container {
+      max-width: 1440px;
+      margin: 18px auto;
+      padding: 0 18px 40px;
+    }
+
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover:not(:disabled) {
+      border-color: var(--navy);
+      background: #f0f4fa;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--navy-soft);
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(0.95);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 1024px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .card-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: #f9fbfe;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-head h2 {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+    .card-body {
+      padding: 14px 16px;
+      flex: 1;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 220px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      line-height: 1.75;
+      resize: vertical;
+    }
+    textarea:focus {
+      outline: 2px solid rgba(31, 51, 84, 0.25);
+      border-color: var(--navy);
+    }
+
+    .annotated-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      min-height: 260px;
+      max-height: 460px;
+      overflow-y: auto;
+      background: #fcfdff;
+      white-space: pre-wrap;
+      font-size: 1.05rem;
+      line-height: 2;
+    }
+    .tok {
+      border-radius: 4px;
+      padding: 1px 2px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .tok:hover {
+      background: #e6eefc;
+    }
+    .tok.out {
+      text-decoration: underline wavy var(--out);
+      text-underline-offset: 4px;
+    }
+    .tok.hl {
+      background: var(--hl);
+      box-shadow: 0 0 0 2px var(--gold);
+    }
+    .tok.hl-active {
+      background: var(--hl-active);
+      color: #111;
+      font-weight: 700;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 640px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .stat .num {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .stat .lbl {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: #f4f7fb;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 11px 10px;
+      border: none;
+      background: transparent;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+    }
+    .tab-btn.active {
+      color: var(--navy);
+      background: #fff;
+      border-bottom-color: var(--gold);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .filter-bar input, .filter-bar select {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.88rem;
+    }
+
+    .list-wrap {
+      max-height: 440px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #eef2f7;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: #f3f6fb;
+      color: var(--navy);
+      font-weight: 700;
+      z-index: 1;
+    }
+    tr.clickable:hover {
+      background: #f5f9ff;
+      cursor: pointer;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .b-basic { background: var(--ok-bg); color: var(--ok); }
+    .b-inter { background: #e8effc; color: #244a8e; }
+    .b-adv { background: var(--gold-bg); color: #8c6318; }
+    .b-out { background: var(--out-bg); color: var(--out); }
+    .b-warn { background: var(--warn-bg); color: var(--warn); }
+
+    .jump-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--navy);
+    }
+    .hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .empty-msg {
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>TBCL 三軌真實對比與競賽查核面板</h1>
+      <p>零干擾外掛版・唯讀對照 2026 詞表（含附錄）、111 漢字表、112 語法點表</p>
+    </div>
+    <div class="db-status">
+      <span class="db-dot" id="dbDot"></span>
+      <span id="dbStatusText">正在自動讀取 tbcl_database_2026.json...</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <label class="btn" for="jsonFileInput">手動載入 JSON 資料庫</label>
+        <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
+        <label class="btn" for="textFileInput">匯入課文 (.txt/.md)</label>
+        <input type="file" id="textFileInput" accept=".txt,.md,text/plain,text/markdown" hidden />
+        <button type="button" class="btn btn-primary" id="btnAnalyze" disabled>開始三軌真實對比</button>
+      </div>
+      <div class="toolbar-group">
+        <button type="button" class="btn btn-gold" id="btnExportMd" disabled>匯出競賽查核摘要 (.md)</button>
+        <button type="button" class="btn" id="btnExportCsv" disabled>匯出明細 (.csv)</button>
+        <button type="button" class="btn" id="btnExportJson" disabled>匯出完整結果 (.json)</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- Left Column: Input & Annotated Jump View -->
+      <div class="card">
+        <div class="card-head">
+          <h2>課文 / 講義內容（貼上後對比，點擊右側跳轉定位）</h2>
+          <div class="jump-bar" id="jumpBar" style="display:none;">
+            <span id="jumpLabel"></span>
+            <button type="button" class="btn" id="btnPrevHit" style="padding:4px 8px;font-size:0.8rem;">上一個</button>
+            <button type="button" class="btn" id="btnNextHit" style="padding:4px 8px;font-size:0.8rem;">下一個</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <textarea id="inputText" placeholder="請在此貼上 index-v8.html 生成的課文、對話或整份講義內容（不會修改您原本的生成結果）..."></textarea>
+          <div class="hint">小提示：若直接用 file:// 雙擊開啟瀏覽器擋住自動讀取，請點上方「手動載入 JSON 資料庫」選取同資料夾的 <code>tbcl_database_2026.json</code> 即可離線使用。</div>
+          <h3 style="font-size:0.95rem;color:var(--navy);margin:14px 0 6px;">原文定位檢視（紅色波浪底線＝詞表外待確認）</h3>
+          <div id="annotatedBox" class="annotated-box"><div class="empty-msg">尚未執行對比。按下「開始三軌真實對比」後，這裡會顯示可點擊高亮定位的原文。</div></div>
+        </div>
+      </div>
+
+      <!-- Right Column: Three-Track Results -->
+      <div class="card">
+        <div class="card-head">
+          <h2>三軌查核結果</h2>
+          <span id="metaHint" style="font-size:0.8rem;color:var(--muted);"></span>
+        </div>
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="vocab">1. 詞彙軌（2026 詞表）</button>
+          <button type="button" class="tab-btn" data-tab="chars">2. 漢字軌（111 字表）</button>
+          <button type="button" class="tab-btn" data-tab="grammar">3. 語法點軌（112 表）</button>
+        </div>
+        <div class="card-body">
+          <div class="stats-row" id="statsRow">
+            <div class="stat"><div class="num" id="stVocabHit">-</div><div class="lbl">命中詞條（不重複）</div></div>
+            <div class="stat"><div class="num" id="stVocabOut">-</div><div class="lbl">表外待確認</div></div>
+            <div class="stat"><div class="num" id="stCharCount">-</div><div class="lbl">不重複漢字</div></div>
+            <div class="stat"><div class="num" id="stGramHit">-</div><div class="lbl">候選語法點</div></div>
+          </div>
+
+          <div class="filter-bar">
+            <input type="text" id="searchInput" placeholder="搜尋詞語、漢字、注音、語法點..." style="flex:1;min-width:160px;" />
+            <select id="levelFilter">
+              <option value="">全部級別 / 狀態</option>
+              <option value="基礎">基礎（1～3 級）</option>
+              <option value="進階">進階（4～5 級）</option>
+              <option value="精熟">精熟（6～7 級）</option>
+              <option value="表外">表外 / 待確認</option>
+            </select>
+          </div>
+
+          <!-- Vocab Panel -->
+          <div id="panel-vocab" class="list-wrap">
+            <div class="empty-msg">請先載入資料庫並執行對比</div>
+          </div>
+          <!-- Chars Panel -->
+          <div id="panel-chars" class="list-wrap" style="display:none;">
+            <div class="empty-msg">請先載入資料庫並執行對比</div>
+          </div>
+          <!-- Grammar Panel -->
+          <div id="panel-grammar" class="list-wrap" style="display:none;">
+            <div class="empty-msg">請先載入資料庫並執行對比</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      db: null,
+      vocabMap: new Map(),     // word -> array of entries
+      variantMap: new Map(),   // variant -> entry
+      extMap: new Map(),       // ext word -> entry
+      affixList: [],
+      charMap: new Map(),      // char -> entry
+      grammarList: [],
+      maxWordLen: 1,
+      analysis: null,
+      activeTab: 'vocab',
+      confirmedGrammar: new Set(),
+      jumpMatches: [],
+      jumpIdx: -1
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function setDbStatus(mode, text) {
+      const dot = $('dbDot');
+      dot.className = 'db-dot' + (mode === 'ready' ? ' ready' : mode === 'err' ? ' err' : '');
+      $('dbStatusText').textContent = text;
+      $('btnAnalyze').disabled = !state.db;
+    }
+
+    function normalizeHeadword(str) {
+      // Remove trailing disambiguation digits like 本1, 和1
+      return String(str || '').trim().replace(/\d+$/g, '').trim();
+    }
+
+    function indexDatabase(db) {
+      state.db = db;
+      state.vocabMap.clear();
+      state.variantMap.clear();
+      state.extMap.clear();
+      state.charMap.clear();
+      state.maxWordLen = 1;
+
+      const addVocab = (rawWord, entry, targetMap) => {
+        const parts = String(rawWord || '').split(/[／/、,，]/).map(s => normalizeHeadword(s)).filter(Boolean);
+        for (const p of parts) {
+          if (!targetMap.has(p)) targetMap.set(p, []);
+          targetMap.get(p).push(entry);
+          if (p.length > state.maxWordLen && p.length <= 8) state.maxWordLen = p.length;
+        }
+      };
+
+      for (const item of (db.vocab_main || [])) {
+        addVocab(item.word, { ...item, source: '主詞表' }, state.vocabMap);
+        if (item.variant) {
+          addVocab(item.variant, { ...item, source: '異形詞' }, state.variantMap);
+        }
+      }
+      for (const item of (db.vocab_ext || [])) {
+        addVocab(item.word, { ...item, source: '延伸詞語' }, state.extMap);
+        if (item.variant) {
+          addVocab(item.variant, { ...item, source: '延伸異形詞' }, state.variantMap);
+        }
+      }
+      state.affixList = db.vocab_affix || [];
+      for (const c of (db.chars || [])) {
+        if (c.char) state.charMap.set(c.char, c);
+      }
+      state.grammarList = db.grammar || [];
+
+      const counts = db.meta?.counts || {};
+      const msg = `已載入：主詞表 ${counts.vocab_main ?? db.vocab_main?.length ?? 0}・延伸 ${counts.vocab_ext ?? db.vocab_ext?.length ?? 0}・漢字 ${counts.chars ?? db.chars?.length ?? 0}・語法 ${counts.grammar ?? db.grammar?.length ?? 0}`;
+      setDbStatus('ready', msg);
+      $('metaHint').textContent = db.meta?.source_vocab ? `基準：${db.meta.source_vocab}` : '';
+    }
+
+    async function autoLoadDb() {
+      try {
+        const res = await fetch('./tbcl_database_2026.json');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        indexDatabase(data);
+      } catch (e) {
+        setDbStatus('err', '請點「手動載入 JSON 資料庫」選取 tbcl_database_2026.json');
+      }
+    }
+
+    // Check if char is CJK Unified Ideograph
+    const isCJK = (ch) => /[\u4e00-\u9fff\u3400-\u4dbf]/.test(ch);
+
+    // Greedy forward maximum matching using TBCL vocab indexes
+    function segmentText(text) {
+      const tokens = [];
+      let i = 0;
+      const n = text.length;
+      while (i < n) {
+        if (!isCJK(text[i])) {
+          let j = i + 1;
+          while (j < n && !isCJK(text[j])) j++;
+          tokens.push({ text: text.slice(i, j), type: 'other', entry: null });
+          i = j;
+          continue;
+        }
+        let matched = null;
+        let matchLen = 0;
+        const maxTry = Math.min(state.maxWordLen, n - i);
+        for (let len = maxTry; len >= 1; len--) {
+          const sub = text.slice(i, i + len);
+          if (state.vocabMap.has(sub)) {
+            matched = { type: 'vocab', entry: state.vocabMap.get(sub)[0], all: state.vocabMap.get(sub) };
+            matchLen = len;
+            break;
+          }
+          if (state.variantMap.has(sub)) {
+            matched = { type: 'variant', entry: state.variantMap.get(sub)[0], all: state.variantMap.get(sub) };
+            matchLen = len;
+            break;
+          }
+          if (state.extMap.has(sub)) {
+            matched = { type: 'ext', entry: state.extMap.get(sub)[0], all: state.extMap.get(sub) };
+            matchLen = len;
+            break;
+          }
+        }
+        if (matched && matchLen > 0) {
+          tokens.push({ text: text.slice(i, i + matchLen), ...matched });
+          i += matchLen;
+        } else {
+          tokens.push({ text: text[i], type: 'out', entry: null });
+          i += 1;
+        }
+      }
+      return tokens;
+    }
+
+    function levelBadge(levelStr) {
+      if (!levelStr) return `<span class="badge b-out">表外/待確認</span>`;
+      if (levelStr.includes('基礎')) return `<span class="badge b-basic">${escapeHtml(levelStr)}</span>`;
+      if (levelStr.includes('進階')) return `<span class="badge b-inter">${escapeHtml(levelStr)}</span>`;
+      if (levelStr.includes('精熟')) return `<span class="badge b-adv">${escapeHtml(levelStr)}</span>`;
+      return `<span class="badge b-warn">${escapeHtml(levelStr)}</span>`;
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[m]));
+    }
+
+    function detectGrammarCandidates(text) {
+      const hits = [];
+      for (const g of state.grammarList) {
+        const pt = String(g.point || '');
+        // Extract quoted or bracketed cue words like 「的」、「把」、「除了」
+        const quoted = [...pt.matchAll(/[「『"]([^」』"]+)[」』"]/g)].map(m => m[1]).filter(w => w.length >= 1 && w.length <= 6);
+        const matchedCues = [];
+        for (const q of quoted) {
+          // Handle patterns like 越…越… or 因為…所以…
+          const parts = q.split(/[…\.]+/).filter(Boolean);
+          if (parts.length >= 2) {
+            if (parts.every(p => text.includes(p))) matchedCues.push(q);
+          } else if (text.includes(q)) {
+            matchedCues.push(q);
+          }
+        }
+        if (matchedCues.length > 0) {
+          hits.push({
+            ...g,
+            cues: [...new Set(matchedCues)]
+          });
+        }
+      }
+      return hits;
+    }
+
+    function runAnalysis() {
+      const text = $('inputText').value;
+      if (!text.trim()) {
+        alert('請先貼上要對比的課文或講義內容。');
+        return;
+      }
+
+      const tokens = segmentText(text);
+      const vocabAgg = new Map();
+      const charAgg = new Map();
+
+      tokens.forEach((tok, idx) => {
+        if (tok.type === 'other') return;
+        const w = tok.text;
+        if (!vocabAgg.has(w)) {
+          vocabAgg.set(w, {
+            word: w,
+            type: tok.type,
+            entry: tok.entry,
+            count: 0,
+            positions: []
+          });
+        }
+        const rec = vocabAgg.get(w);
+        rec.count++;
+        rec.positions.push(idx);
+      });
+
+      for (const ch of text) {
+        if (!isCJK(ch)) continue;
+        if (!charAgg.has(ch)) {
+          charAgg.set(ch, {
+            char: ch,
+            entry: state.charMap.get(ch) || null,
+            count: 0
+          });
+        }
+        charAgg.get(ch).count++;
+      }
+
+      const grammarHits = detectGrammarCandidates(text);
+
+      state.analysis = {
+        text,
+        tokens,
+        vocabList: [...vocabAgg.values()].sort((a, b) => b.count - a.count || a.word.localeCompare(b.word, 'zh-Hant')),
+        charList: [...charAgg.values()].sort((a, b) => b.count - a.count),
+        grammarHits
+      };
+      state.confirmedGrammar.clear();
+
+      // Update stats
+      const hitVocab = state.analysis.vocabList.filter(v => v.type !== 'out').length;
+      const outVocab = state.analysis.vocabList.filter(v => v.type === 'out').length;
+      $('stVocabHit').textContent = hitVocab;
+      $('stVocabOut').textContent = outVocab;
+      $('stCharCount').textContent = state.analysis.charList.length;
+      $('stGramHit').textContent = grammarHits.length;
+
+      $('btnExportMd').disabled = false;
+      $('btnExportCsv').disabled = false;
+      $('btnExportJson').disabled = false;
+
+      renderAnnotated();
+      renderActivePanels();
+    }
+
+    function renderAnnotated() {
+      const box = $('annotatedBox');
+      if (!state.analysis) return;
+      const frag = state.analysis.tokens.map((tok, idx) => {
+        if (tok.type === 'other') return escapeHtml(tok.text);
+        const cls = tok.type === 'out' ? 'tok out' : 'tok';
+        const title = tok.entry ? `${tok.entry.level || ''} ${tok.entry.zhuyin || ''}` : '表外/待確認';
+        return `<span class="${cls}" data-idx="${idx}" data-word="${escapeHtml(tok.text)}" title="${escapeHtml(title)}">${escapeHtml(tok.text)}</span>`;
+      }).join('');
+      box.innerHTML = frag;
+    }
+
+    function highlightAndJump(target, mode = 'word') {
+      const box = $('annotatedBox');
+      const spans = [...box.querySelectorAll('.tok')];
+      spans.forEach(s => s.classList.remove('hl', 'hl-active'));
+      const matched = spans.filter(s => {
+        const w = s.dataset.word || '';
+        return mode === 'char' ? w.includes(target) : (mode === 'cue' ? w.includes(target) : w === target);
+      });
+      if (matched.length === 0) {
+        $('jumpBar').style.display = 'none';
+        return;
+      }
+      matched.forEach(s => s.classList.add('hl'));
+      state.jumpMatches = matched;
+      state.jumpIdx = 0;
+      focusJumpMatch(target);
+    }
+
+    function focusJumpMatch(labelText) {
+      if (state.jumpMatches.length === 0) return;
+      state.jumpMatches.forEach(s => s.classList.remove('hl-active'));
+      const el = state.jumpMatches[state.jumpIdx];
+      el.classList.add('hl-active');
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      $('jumpBar').style.display = 'flex';
+      $('jumpLabel').textContent = `${labelText ? labelText + '：' : ''}${state.jumpIdx + 1} / ${state.jumpMatches.length}`;
+    }
+
+    function renderActivePanels() {
+      if (!state.analysis) return;
+      const q = $('searchInput').value.trim().toLowerCase();
+      const lv = $('levelFilter').value;
+
+      // 1. Vocab
+      const vFiltered = state.analysis.vocabList.filter(v => {
+        const levelText = v.entry?.level || '表外';
+        if (lv === '表外' && v.type !== 'out') return false;
+        if (lv && lv !== '表外' && !levelText.includes(lv)) return false;
+        if (q) {
+          const hay = `${v.word} ${v.entry?.zhuyin || ''} ${v.entry?.pinyin || ''} ${levelText}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      $('panel-vocab').innerHTML = vFiltered.length === 0
+        ? '<div class="empty-msg">沒有符合篩選條件的詞條</div>'
+        : `<table><thead><tr><th>詞語</th><th>TBCL 等級</th><th>注音 / 拼音</th><th>來源</th><th>次數</th></tr></thead><tbody>` +
+          vFiltered.map(v => {
+            const src = v.type === 'out' ? '<span class="badge b-out">表外</span>' : escapeHtml(v.entry?.source || '');
+            const zy = v.entry?.zhuyin || '-';
+            const py = v.entry?.pinyin || '-';
+            return `<tr class="clickable" onclick="highlightAndJump('${escapeHtml(v.word).replace(/'/g, "\\'")}', 'word')">
+              <td><strong>${escapeHtml(v.word)}</strong></td>
+              <td>${levelBadge(v.entry?.level)}</td>
+              <td style="font-size:0.8rem;">${escapeHtml(zy)}<br><span style="color:var(--muted);">${escapeHtml(py)}</span></td>
+              <td>${src}</td>
+              <td>${v.count}</td>
+            </tr>`;
+          }).join('') + `</tbody></table>`;
+
+      // 2. Chars
+      const cFiltered = state.analysis.charList.filter(c => {
+        const levelText = c.entry ? `${c.entry.band}${c.entry.level}` : '表外';
+        if (lv === '表外' && c.entry) return false;
+        if (lv && lv !== '表外' && !levelText.includes(lv)) return false;
+        if (q && !(`${c.char} ${levelText}`.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      $('panel-chars').innerHTML = cFiltered.length === 0
+        ? '<div class="empty-msg">沒有符合篩選條件的漢字</div>'
+        : `<table><thead><tr><th>漢字</th><th>等別 / 級別</th><th>書面字頻</th><th>口語字頻</th><th>次數</th></tr></thead><tbody>` +
+          cFiltered.map(c => {
+            const lvStr = c.entry ? `${c.entry.band}${c.entry.level}` : '';
+            return `<tr class="clickable" onclick="highlightAndJump('${escapeHtml(c.char)}', 'char')">
+              <td style="font-size:1.1rem;font-weight:700;">${escapeHtml(c.char)}</td>
+              <td>${levelBadge(lvStr)}</td>
+              <td>${escapeHtml(c.entry?.freq_written ?? '-')}</td>
+              <td>${escapeHtml(c.entry?.freq_spoken ?? '-')}</td>
+              <td>${c.count}</td>
+            </tr>`;
+          }).join('') + `</tbody></table>`;
+
+      // 3. Grammar
+      const gFiltered = state.analysis.grammarHits.filter(g => {
+        const lvStr = `${g.band}${g.level}`;
+        if (lv === '表外') return false;
+        if (lv && !lvStr.includes(lv)) return false;
+        if (q && !(`${g.point} ${g.example} ${lvStr}`.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      $('panel-grammar').innerHTML = gFiltered.length === 0
+        ? '<div class="empty-msg">沒有符合的候選語法點（註：語法為關鍵詞初篩）</div>'
+        : `<table><thead><tr><th>確認</th><th>語法點（初篩候選）</th><th>級別</th><th>觸發詞</th><th>例句參考</th></tr></thead><tbody>` +
+          gFiltered.map(g => {
+            const checked = state.confirmedGrammar.has(g.id) ? 'checked' : '';
+            const firstCue = (g.cues[0] || '').split(/[…\.]+/)[0] || '';
+            return `<tr class="clickable" onclick="if(event.target.tagName!=='INPUT') highlightAndJump('${escapeHtml(firstCue).replace(/'/g, "\\'")}', 'cue')">
+              <td><input type="checkbox" ${checked} onchange="toggleGrammar('${escapeHtml(g.id)}', this.checked)" /></td>
+              <td><strong>${escapeHtml(g.point)}</strong></td>
+              <td>${levelBadge(g.band + g.level)}</td>
+              <td>${escapeHtml(g.cues.join('、'))}</td>
+              <td style="font-size:0.8rem;color:var(--muted);">${escapeHtml(g.example)}</td>
+            </tr>`;
+          }).join('') + `</tbody></table>`;
+    }
+
+    function toggleGrammar(id, checked) {
+      if (checked) state.confirmedGrammar.add(id);
+      else state.confirmedGrammar.delete(id);
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function buildSummaryMarkdown() {
+      const a = state.analysis;
+      const now = new Date().toISOString().slice(0, 19).replace('T', ' ');
+      const totalV = a.vocabList.length;
+      const hitV = a.vocabList.filter(v => v.type !== 'out').length;
+      const outV = a.vocabList.filter(v => v.type === 'out');
+      const confirmedG = a.grammarHits.filter(g => state.confirmedGrammar.has(g.id));
+
+      const dist = {};
+      for (const v of a.vocabList) {
+        const key = v.entry?.level || '表外待確認';
+        dist[key] = (dist[key] || 0) + 1;
+      }
+
+      let md = `# TBCL 三軌查核摘要（競賽與備課存證）\n\n`;
+      md += `- 查核時間：${now}\n`;
+      md += `- 詞表基準：${state.db.meta?.source_vocab || 'TBCL 2026 修訂版'}\n`;
+      md += `- 字表基準：${state.db.meta?.source_chars || '111-09-20'}\n`;
+      md += `- 語法基準：${state.db.meta?.source_grammar || '112-01-04'}\n\n`;
+      md += `## 一、總覽統計\n`;
+      md += `- 不重複詞條數：${totalV}（表內命中 ${hitV}，表外待確認 ${outV.length}）\n`;
+      md += `- 不重複漢字數：${a.charList.length}\n`;
+      md += `- 語法點候選數：${a.grammarHits.length}（教師已勾選確認 ${confirmedG.length}）\n\n`;
+      md += `## 二、詞彙級別分布\n| 級別 | 不重複詞數 |\n| :--- | :---: |\n`;
+      Object.entries(dist).sort().forEach(([k, v]) => {
+        md += `| ${k} | ${v} |\n`;
+      });
+      md += `\n## 三、表外 / 待確認詞條\n`;
+      md += outV.length ? outV.map(v => `- ${v.word}（出現 ${v.count} 次）`).join('\n') : '- 無';
+      md += `\n\n## 四、教師已確認語法點\n`;
+      md += confirmedG.length ? confirmedG.map(g => `- [${g.band}${g.level}] ${g.point}`).join('\n') : '- 尚未勾選確認（系統初篩共 ' + a.grammarHits.length + ' 筆）';
+      md += `\n`;
+      return md;
+    }
+
+    // Events
+    $('jsonFileInput').addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          indexDatabase(JSON.parse(r.result));
+        } catch (err) {
+          setDbStatus('err', 'JSON 格式錯誤，請確認是 tbcl_database_2026.json');
+        }
+      };
+      r.readAsText(f, 'UTF-8');
+    });
+
+    $('textFileInput').addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { $('inputText').value = r.result; };
+      r.readAsText(f, 'UTF-8');
+    });
+
+    $('btnAnalyze').addEventListener('click', runAnalysis);
+    $('searchInput').addEventListener('input', renderActivePanels);
+    $('levelFilter').addEventListener('change', renderActivePanels);
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.activeTab = btn.dataset.tab;
+        ['vocab', 'chars', 'grammar'].forEach(t => {
+          $('panel-' + t).style.display = (t === state.activeTab) ? 'block' : 'none';
+        });
+      });
+    });
+
+    $('btnPrevHit').addEventListener('click', () => {
+      if (!state.jumpMatches.length) return;
+      state.jumpIdx = (state.jumpIdx - 1 + state.jumpMatches.length) % state.jumpMatches.length;
+      focusJumpMatch('');
+    });
+    $('btnNextHit').addEventListener('click', () => {
+      if (!state.jumpMatches.length) return;
+      state.jumpIdx = (state.jumpIdx + 1) % state.jumpMatches.length;
+      focusJumpMatch('');
+    });
+
+    $('btnExportMd').addEventListener('click', () => {
+      if (!state.analysis) return;
+      downloadFile('tbcl-audit-summary.md', buildSummaryMarkdown(), 'text/markdown;charset=utf-8');
+    });
+    $('btnExportCsv').addEventListener('click', () => {
+      if (!state.analysis) return;
+      const rows = [['類型', '詞條/漢字', '等別級別', '注音/書面字頻', '拼音/口語字頻', '次數']];
+      for (const v of state.analysis.vocabList) {
+        rows.push(['詞彙', v.word, v.entry?.level || '表外', v.entry?.zhuyin || '', v.entry?.pinyin || '', v.count]);
+      }
+      for (const c of state.analysis.charList) {
+        rows.push(['漢字', c.char, c.entry ? `${c.entry.band}${c.entry.level}` : '表外', c.entry?.freq_written || '', c.entry?.freq_spoken || '', c.count]);
+      }
+      const csv = '\uFEFF' + rows.map(r => r.map(x => `"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n');
+      downloadFile('tbcl-audit-details.csv', csv, 'text/csv;charset=utf-8');
+    });
+    $('btnExportJson').addEventListener('click', () => {
+      if (!state.analysis) return;
+      const out = {
+        meta: state.db.meta,
+        vocab: state.analysis.vocabList.map(({ positions, ...rest }) => rest),
+        chars: state.analysis.charList,
+        grammar_candidates: state.analysis.grammarHits.map(g => ({
+          ...g,
+          confirmed: state.confirmedGrammar.has(g.id)
+        }))
+      };
+      downloadFile('tbcl-audit-result.json', JSON.stringify(out, null, 2), 'application/json;charset=utf-8');
+    });
+
+    // Expose inline handlers
+    window.highlightAndJump = highlightAndJump;
+    window.toggleGrammar = toggleGrammar;
+
+    autoLoadDb();
+  </script>
+</body>
+</html>
