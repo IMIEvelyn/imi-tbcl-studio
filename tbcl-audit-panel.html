@@ -832,6 +832,60 @@
 
   autoLoad();
 })();
+<script>
+(() => {
+  const btnAnalyze = document.getElementById("btnAnalyze");
+  const statusEl = document.getElementById("dbStatusText");
+  const dotEl = document.getElementById("dbDot");
+  const inputEl = document.getElementById("jsonFileInput");
+  if (!btnAnalyze || !statusEl || !dotEl) return;
+
+  const unwrapArray = (d) => {
+    if (Array.isArray(d)) return d;
+    if (d && typeof d === "object") {
+      for (const k of ["data", "items", "rows", "records", "vocab", "char", "chars", "grammar"]) {
+        if (Array.isArray(d[k])) return d[k];
+      }
+      const firstArr = Object.values(d).find(Array.isArray);
+      if (firstArr) return firstArr;
+    }
+    return null;
+  };
+
+  const files = [
+    ["vocab", "./tbcl-vocab-2026.json"],
+    ["char", "./tbcl-char-111.json"],
+    ["grammar", "./tbcl-grammar-112.json"]
+  ];
+
+  (async () => {
+    const report = [];
+    for (const [label, url] of files) {
+      try {
+        const res = await fetch(`${url}?v=${Date.now()}`, { cache: "no-store" });
+        const txt = await res.text();
+        if (!res.ok) { report.push(`${label}:HTTP ${res.status}`); continue; }
+        const arr = unwrapArray(JSON.parse(txt));
+        if (!arr) { report.push(`${label}:非陣列`); continue; }
+        report.push(`${label}:${arr.length}筆`);
+      } catch (err) {
+        report.push(`${label}:解析錯`);
+      }
+    }
+    const hasErr = report.some(r => r.includes("HTTP") || r.includes("非陣列") || r.includes("解析錯"));
+    statusEl.textContent = report.join(" | ");
+    dotEl.style.background = hasErr ? "#a15c07" : "#1f6f54";
+    btnAnalyze.disabled = false;
+  })();
+
+  if (inputEl) {
+    inputEl.addEventListener("change", () => {
+      btnAnalyze.disabled = false;
+      dotEl.style.background = "#1f6f54";
+      statusEl.textContent = "已解除鎖定，可直接按開始比對";
+    }, { capture: true });
+  }
+})();
 </script>
 </body>
 </html>
