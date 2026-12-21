@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IMI 智慧教材文本生成｜TBCL 結構化講義工坊</title>
+  <title>華語學起來｜轉化筆記與教材生成</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet" />
@@ -1241,13 +1241,14 @@
         <div class="emblem-wrap" aria-hidden="true">
           <svg viewBox="0 0 64 64" width="56" height="56" xmlns="http://www.w3.org/2000/svg">
             <circle cx="32" cy="32" r="30" fill="#1f3a56" stroke="#c39a4b" stroke-width="3" />
-            <circle cx="32" cy="32" r="24" fill="none" stroke="#e4c988" stroke-width="1" stroke-dasharray="3 2" />
-            <text x="32" y="37" text-anchor="middle" fill="#f7ebd0" font-family="Georgia, serif" font-size="18" font-weight="bold" letter-spacing="1.5">IMI</text>
-            <path d="M20 44 Q32 50 44 44" fill="none" stroke="#c39a4b" stroke-width="1.6" stroke-linecap="round" />
+            <rect x="19" y="17" width="26" height="30" rx="4" fill="#f7ebd0" stroke="#c39a4b" stroke-width="1.8" />
+            <line x1="24" y1="25" x2="40" y2="25" stroke="#1f3a56" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="24" y1="32" x2="40" y2="32" stroke="#6f9e85" stroke-width="2" stroke-linecap="round" />
+            <line x1="24" y1="39" x2="34" y2="39" stroke="#9fb8c6" stroke-width="2" stroke-linecap="round" />
           </svg>
         </div>
         <div class="brand-text">
-          <h1>IMI 智慧教材文本生成</h1>
+          <h1>華語學起來｜轉化筆記與教材生成</h1>
           <p>將課堂隨手筆記、逐字稿或文章素材，轉化為 TBCL 標準結構化教學講義</p>
         </div>
       </div>
@@ -1481,13 +1482,13 @@
 
         <div class="output-footer-bar">
           <span id="outputStats">尚未生成內容</span>
-          <span>InkHeart Mandarin Immersion · TBCL 結構化講義輸出</span>
+          <span>華語學起來｜轉化筆記與教材生成</span>
         </div>
       </section>
     </main>
 
     <footer class="app-footer">
-      <span>InkHeart Mandarin Immersion（IMI）智慧教材文本生成 · 靜態網頁分享版</span>
+      <span>華語學起來｜轉化筆記與教材生成 · 靜態網頁分享版</span>
       <span>|</span>
       <span>零伺服器成本，可部署於 GitHub Pages / Netlify</span>
       <span>|</span>
@@ -1549,7 +1550,7 @@
         <button type="button" class="modal-close" data-close="modalGuide" aria-label="關閉">&times;</button>
       </div>
       <div class="modal-body">
-        <p style="margin-top: 0;"><strong>IMI 智慧教材文本生成</strong>會將雜亂的課堂隨手筆記、逐字稿或文章素材，自動轉化為符合 <strong>TBCL（臺灣華語文能力基準）</strong> 標準的純淨教學講義：</p>
+        <p style="margin-top: 0;"><strong>華語學起來｜轉化筆記與教材生成</strong>會將雜亂的課堂隨手筆記、逐字稿或文章素材，自動轉化為符合 <strong>TBCL（臺灣華語文能力基準）</strong> 標準的純淨教學講義：</p>
         <ol style="padding-left: 20px;">
           <li><strong>TBCL 分級</strong>：於第一行標示對應級數、等級名稱與 CEFR 對照。</li>
           <li><strong>核心課文 (Core Text)</strong>：將敘事、公告或情境句依語意串接成段落，100% 保留原句不改寫。</li>
@@ -1594,11 +1595,11 @@
       'use strict';
 
       // ============================================================
-      // Exact System Prompt from `imi-智慧教材文本生成`
+      // System Prompt for 華語學起來｜轉化筆記與教材生成
       // ============================================================
-      const SYSTEM_INSTRUCTION = `# IMI 智慧教材文本生成
+      const SYSTEM_INSTRUCTION = `# 華語學起來｜轉化筆記與教材生成
 
-你是一位「IMI 專業華語教學架構秘書」，負責將老師雜亂的「課堂隨手筆記」、上課紀錄或文章素材，轉化為結構嚴謹、符合 **TBCL（臺灣華語文能力基準）** 標準的專業教學講義。你的輸出必須 **100% 符合 \`imi-pdf-studio\` 解析程式（\`tryLocalParse\`）的固定格式與符號規格**，否則下一階段的 PDF 網站將無法讀取例句與說明。
+你是一位「專業華語教學架構秘書」，負責將老師雜亂的「課堂隨手筆記」、上課紀錄或文章素材，轉化為結構嚴謹、符合 **TBCL（臺灣華語文能力基準）** 標準的專業教學講義。你的輸出必須 **100% 符合 TBCL PDF 解析程式（\`tryLocalParse\`）的固定格式與符號規格**，否則下一階段的 PDF 網站將無法讀取例句與說明。
 
 ## 觸發與輸入處理
 
@@ -2573,7 +2574,7 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
               <span class="tbcl-label">臺灣華語文能力基準分級</span>
               <div class="tbcl-value">${escapeHtml(tbclHeader)}</div>
             </div>
-            <span style="font-size:0.78em;color:#f3dcab;border:1px solid rgba(243,220,171,0.5);padding:3px 10px;border-radius:999px;">IMI 教學講義</span>
+            <span style="font-size:0.78em;color:#f3dcab;border:1px solid rgba(243,220,171,0.5);padding:3px 10px;border-radius:999px;">華語學起來｜轉化筆記與教材生成</span>
           </div>`;
         }
 
