@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>華語學起來｜轉化筆記與教材生成</title>
+  <title>華語學起來｜轉化筆記與教材生成 (v9)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet" />
@@ -496,6 +496,47 @@
       letter-spacing: 0.03em;
     }
 
+    /* Right Dual Sub-tabs */
+    .subtab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px 0;
+      background: #fcfbf7;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .subtab-btn {
+      border: 1px solid transparent;
+      border-bottom: none;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border-radius: 10px 10px 0 0;
+      cursor: pointer;
+    }
+
+    .subtab-btn.active {
+      color: var(--navy);
+      background: #fffefa;
+      border-color: var(--border);
+      margin-bottom: -1px;
+    }
+
+    .sync-badge {
+      margin-left: auto;
+      font-size: 0.76rem;
+      color: var(--navy);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
     /* Output Area */
     .output-toolbar {
       display: flex;
@@ -607,6 +648,148 @@
       font-size: var(--output-font-size);
       line-height: 1.85;
       background: #fffefa;
+    }
+
+    /* Audit & Charts Sub-tab */
+    .audit-viewport {
+      min-height: 520px;
+      max-height: 78vh;
+      overflow-y: auto;
+      padding: 18px 20px;
+      background: #fffefa;
+    }
+
+    .audit-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #fff;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .audit-card h3 {
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+      color: var(--navy);
+    }
+
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .pipeline-step {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      background: var(--bg-soft);
+    }
+
+    .pipeline-step strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      background: #fcfaf4;
+    }
+
+    .kpi-label { font-size: 0.75rem; color: var(--ink-muted); }
+    .kpi-val { font-size: 1.15rem; font-weight: 700; color: var(--navy); margin-top: 2px; }
+    .kpi-sub { font-size: 0.74rem; color: var(--ink-muted); }
+
+    .chart-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .chart-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      background: #fcfaf4;
+    }
+
+    .chart-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .chart-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .track-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .table-scroll {
+      max-height: 280px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .audit-table th, .audit-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .audit-table th {
+      position: sticky;
+      top: 0;
+      background: var(--bg-soft);
+      color: var(--navy);
+    }
+
+    .tag-out {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      background: var(--rose-soft);
+      color: #933c3c;
+      border: 1px solid #e2b9b9;
+    }
+
+    .tag-in {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      background: var(--haze-blue-soft);
+      color: var(--navy);
+      border: 1px solid #c3d5df;
     }
 
     /* Empty State */
@@ -744,9 +927,7 @@
     }
 
     /* Rendered Handout Styles */
-    .handout-root {
-      color: var(--ink);
-    }
+    .handout-root { color: var(--ink); }
 
     .tbcl-banner {
       display: flex;
@@ -804,24 +985,11 @@
     .handout-section.sec-grammar .handout-section-title { background: #eff0f6; border-left: 5px solid #5f6f94; }
     .handout-section.sec-diag .handout-section-title { background: #f9efef; border-left: 5px solid var(--rose); }
 
-    .handout-section-body {
-      padding: 16px 18px;
-    }
+    .handout-section-body { padding: 16px 18px; }
+    .handout-section-body p { margin: 0 0 10px; }
+    .handout-section-body p:last-child { margin-bottom: 0; }
 
-    .handout-section-body p {
-      margin: 0 0 10px;
-    }
-
-    .handout-section-body p:last-child {
-      margin-bottom: 0;
-    }
-
-    .vocab-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
+    .vocab-chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .vocab-chip {
       display: inline-block;
       padding: 4px 12px;
@@ -843,10 +1011,7 @@
       margin: 10px 0 8px;
       font-size: 0.95em;
     }
-
-    .dialogue-topic:first-child {
-      margin-top: 0;
-    }
+    .dialogue-topic:first-child { margin-top: 0; }
 
     .dialogue-turn {
       display: flex;
@@ -856,14 +1021,8 @@
       padding: 6px 10px;
       border-radius: var(--radius-sm);
     }
-
-    .dialogue-turn.turn-a {
-      background: #f5f8fa;
-    }
-
-    .dialogue-turn.turn-b {
-      background: #fcfaf4;
-    }
+    .dialogue-turn.turn-a { background: #f5f8fa; }
+    .dialogue-turn.turn-b { background: #fcfaf4; }
 
     .speaker-badge {
       flex-shrink: 0;
@@ -878,16 +1037,10 @@
       color: #fff;
       margin-top: 2px;
     }
-
     .turn-a .speaker-badge { background: var(--navy); }
     .turn-b .speaker-badge { background: var(--gold); }
 
-    .handout-hr {
-      border: none;
-      border-top: 1px dashed var(--border-strong);
-      margin: 16px 0;
-    }
-
+    .handout-hr { border: none; border-top: 1px dashed var(--border-strong); margin: 16px 0; }
     .grammar-head {
       font-weight: 700;
       color: var(--navy);
@@ -897,10 +1050,7 @@
       padding: 7px 12px;
       margin: 12px 0 6px;
     }
-
-    .grammar-head:first-child {
-      margin-top: 0;
-    }
+    .grammar-head:first-child { margin-top: 0; }
 
     .diag-head {
       font-weight: 700;
@@ -911,10 +1061,7 @@
       padding: 7px 12px;
       margin: 14px 0 8px;
     }
-
-    .diag-head:first-child {
-      margin-top: 0;
-    }
+    .diag-head:first-child { margin-top: 0; }
 
     .diag-wrong {
       background: #fff5f5;
@@ -935,14 +1082,8 @@
       font-weight: 500;
     }
 
-    .handout-list {
-      margin: 6px 0 10px 18px;
-      padding: 0;
-    }
-
-    .handout-list li {
-      margin-bottom: 5px;
-    }
+    .handout-list { margin: 6px 0 10px 18px; padding: 0; }
+    .handout-list li { margin-bottom: 5px; }
 
     .output-footer-bar {
       padding: 10px 18px;
@@ -992,10 +1133,7 @@
       z-index: 1000;
       backdrop-filter: blur(2px);
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
       background: var(--bg-surface);
@@ -1018,32 +1156,10 @@
       justify-content: space-between;
       background: var(--bg-soft);
     }
-
-    .modal-header h3 {
-      margin: 0;
-      color: var(--navy);
-      font-size: 1.08rem;
-    }
-
-    .modal-close {
-      border: none;
-      background: transparent;
-      font-size: 1.4rem;
-      line-height: 1;
-      cursor: pointer;
-      color: var(--ink-muted);
-      padding: 2px 6px;
-    }
-
-    .modal-close:hover {
-      color: var(--navy);
-    }
-
-    .modal-body {
-      padding: 20px;
-      font-size: 0.93rem;
-      line-height: 1.75;
-    }
+    .modal-header h3 { margin: 0; color: var(--navy); font-size: 1.08rem; }
+    .modal-close { border: none; background: transparent; font-size: 1.4rem; line-height: 1; cursor: pointer; color: var(--ink-muted); padding: 2px 6px; }
+    .modal-close:hover { color: var(--navy); }
+    .modal-body { padding: 20px; font-size: 0.93rem; line-height: 1.75; }
 
     .step-card {
       background: #fcfaf4;
@@ -1055,7 +1171,6 @@
       gap: 12px;
       align-items: flex-start;
     }
-
     .step-num {
       flex-shrink: 0;
       width: 28px;
@@ -1083,23 +1198,9 @@
       gap: 10px;
       align-items: center;
     }
-
-    .history-item-meta {
-      flex: 1;
-      min-width: 200px;
-    }
-
-    .history-item-title {
-      font-weight: 700;
-      color: var(--navy);
-      font-size: 0.92rem;
-    }
-
-    .history-item-sub {
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
+    .history-item-meta { flex: 1; min-width: 200px; }
+    .history-item-title { font-weight: 700; color: var(--navy); font-size: 0.92rem; }
+    .history-item-sub { font-size: 0.78rem; color: var(--ink-muted); margin-top: 2px; }
 
     /* Toast */
     .toast-container {
@@ -1112,7 +1213,6 @@
       z-index: 2000;
       pointer-events: none;
     }
-
     .toast {
       background: var(--navy);
       color: #fff;
@@ -1124,112 +1224,18 @@
       border-left: 4px solid var(--gold);
       animation: fadeSlide 0.2s ease;
     }
-
-    .toast.error {
-      background: #8a3434;
-      border-left-color: #f3baba;
-    }
+    .toast.error { background: #8a3434; border-left-color: #f3baba; }
 
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Responsive */
     @media (max-width: 980px) {
-      .workspace {
-        grid-template-columns: 1fr;
-      }
-      .api-body {
-        grid-template-columns: 1fr;
-      }
-      .notes-textarea {
-        min-height: 240px;
-      }
-      .output-viewport {
-        max-height: none;
-        min-height: 360px;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .container {
-        padding: 12px 12px 28px;
-      }
-      .app-header {
-        padding: 14px 14px;
-      }
-      .brand-text h1 {
-        font-size: 1.15rem;
-      }
-      .input-row {
-        flex-direction: column;
-      }
-      .generate-row {
-        flex-direction: column;
-      }
-    }
-
-    /* Print Styles */
-    @media print {
-      @page {
-        margin: 14mm;
-      }
-      body {
-        background: #fff !important;
-      }
-      .app-header,
-      .api-panel,
-      .input-card,
-      .output-toolbar,
-      .module-checkbar,
-      .output-footer-bar,
-      .app-footer,
-      .toast-container,
-      .modal-backdrop {
-        display: none !important;
-      }
-      .container {
-        max-width: none !important;
-        padding: 0 !important;
-      }
-      .workspace {
-        display: block !important;
-      }
-      .output-card {
-        border: none !important;
-        box-shadow: none !important;
-      }
-      .output-card .card-header {
-        background: #fff !important;
-        border-bottom: 2px solid var(--navy) !important;
-        padding: 0 0 8px 0 !important;
-        margin-bottom: 12px !important;
-      }
-      .output-viewport {
-        max-height: none !important;
-        overflow: visible !important;
-        padding: 0 !important;
-        background: #fff !important;
-      }
-      .handout-section {
-        break-inside: avoid;
-      }
-      .tbcl-banner {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .handout-section-title,
-      .vocab-chip,
-      .diag-wrong,
-      .diag-right,
-      .dialogue-topic,
-      .grammar-head,
-      .diag-head,
-      .speaker-badge {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
+      .workspace { grid-template-columns: 1fr; }
+      .api-body, .kpi-grid, .pipeline-grid, .chart-grid-2 { grid-template-columns: 1fr; }
+      .notes-textarea { min-height: 240px; }
+      .output-viewport, .audit-viewport { max-height: none; min-height: 360px; }
     }
   </style>
 </head>
@@ -1275,6 +1281,7 @@
             <span id="apiStatusText">尚未設定金鑰</span>
           </span>
           <span class="field-hint" id="activeModelDisplay"></span>
+          <span class="field-hint" id="dbStatusText">TBCL 本地庫：載入中…</span>
         </div>
         <span class="field-hint" id="apiToggleLabel">收合設定 ▲</span>
       </div>
@@ -1286,14 +1293,7 @@
             <button type="button" class="link-btn" id="btnOpenKeyHelp">三步驟免費取得 API Key</button>
           </label>
           <div class="input-row">
-            <input
-              type="password"
-              id="apiKeyInput"
-              class="input-control"
-              placeholder="貼上你的金鑰（例如：AIzaSy...）"
-              autocomplete="off"
-              spellcheck="false"
-            />
+            <input type="password" id="apiKeyInput" class="input-control" placeholder="貼上你的金鑰（例如：AIzaSy...）" autocomplete="off" spellcheck="false" />
             <button type="button" class="btn" id="btnToggleKeyVisibility" title="顯示或隱藏金鑰">顯示</button>
           </div>
         </div>
@@ -1308,13 +1308,7 @@
             <option value="__custom__">手動輸入其他模型名稱...</option>
           </select>
           <div class="custom-model-wrap" id="customModelWrap">
-            <input
-              type="text"
-              id="customModelInput"
-              class="input-control"
-              placeholder="輸入模型 ID，例如 gemini-3.5-flash-lite"
-              spellcheck="false"
-            />
+            <input type="text" id="customModelInput" class="input-control" placeholder="輸入模型 ID，例如 gemini-3.5-flash-lite" spellcheck="false" />
           </div>
         </div>
 
@@ -1355,11 +1349,7 @@
               <span>原始上課紀錄 / 課堂隨手筆記 / 文章純文本</span>
               <span class="field-hint" id="charCount">0 字</span>
             </label>
-            <textarea
-              id="notesInput"
-              class="textarea-control notes-textarea"
-              placeholder="在此貼上課堂筆記、對話草稿、公告或文章內容……&#10;&#10;小提示：即使筆記夾雜拼音、注音、老師講解或學生偏誤句（例如 B1 / B2 對比），系統也會依「零干擾原則」自動保留原始正確句子，並將偏誤句整理至「5. 語法診斷室」。"
-            ></textarea>
+            <textarea id="notesInput" class="textarea-control notes-textarea" placeholder="在此貼上課堂筆記、對話草稿、公告或文章內容……"></textarea>
           </div>
 
           <div class="emphasis-box">
@@ -1367,12 +1357,7 @@
               <span>強調特定語法（選填）</span>
               <span class="field-hint">自動套用「強調＋(語法名稱)」指令</span>
             </label>
-            <input
-              type="text"
-              id="emphasisInput"
-              class="input-control"
-              placeholder="例如：好幾＋量詞＋名詞、隨時都（多個語法請用頓號分隔）"
-            />
+            <input type="text" id="emphasisInput" class="input-control" placeholder="例如：好幾＋量詞＋名詞、隨時都（多個語法請用頓號分隔）" />
           </div>
 
           <div class="rule-chips" aria-label="內建核心原則">
@@ -1383,12 +1368,8 @@
           </div>
 
           <div class="generate-row">
-            <button type="button" class="btn btn-primary btn-generate" id="btnGenerate">
-              生成 TBCL 結構化講義
-            </button>
-            <button type="button" class="btn btn-danger-outline" id="btnCancel" style="display: none;">
-              停止
-            </button>
+            <button type="button" class="btn btn-primary btn-generate" id="btnGenerate">生成 TBCL 結構化講義</button>
+            <button type="button" class="btn btn-danger-outline" id="btnCancel" style="display: none;">停止</button>
           </div>
 
           <div class="input-meta">
@@ -1398,86 +1379,160 @@
         </div>
       </section>
 
-      <!-- Right: Output Card -->
+      <!-- Right: Output Card with Dual Sub-tabs -->
       <section class="card output-card" aria-label="TBCL 教學講義輸出區">
         <div class="card-header">
           <h2>2. TBCL 結構化教學講義</h2>
           <div style="display: flex; gap: 6px; flex-wrap: wrap;">
             <button type="button" class="btn btn-sm" id="btnCopyMd" disabled>複製 Markdown</button>
-            <button type="button" class="btn btn-sm" id="btnDownloadMd" disabled>下載 .md</button>
-            <button type="button" class="btn btn-sm" id="btnPrintPdf" disabled>列印 / PDF</button>
+            <button type="button" class="btn btn-sm btn-primary" id="btnSendPdf" disabled>送往 PDF 編輯</button>
           </div>
         </div>
 
-        <div class="output-toolbar">
-          <div class="tabs" role="tablist">
-            <button type="button" class="tab-btn active" id="tabPreview" role="tab" aria-selected="true">講義預覽</button>
-            <button type="button" class="tab-btn" id="tabRaw" role="tab" aria-selected="false">純淨 Markdown</button>
+        <div class="subtab-bar" role="tablist">
+          <button type="button" class="subtab-btn active" id="subtabLecture" role="tab" aria-selected="true">結構化講義</button>
+          <button type="button" class="subtab-btn" id="subtabAudit" role="tab" aria-selected="false">TBCL 本地查核與圖表</button>
+          <span class="sync-badge" id="syncBadge">尚未比對</span>
+        </div>
+
+        <!-- Sub-tab 1: Lecture -->
+        <div id="subpanelLecture">
+          <div class="output-toolbar">
+            <div class="tabs" role="tablist">
+              <button type="button" class="tab-btn active" id="tabPreview" role="tab" aria-selected="true">講義預覽</button>
+              <button type="button" class="tab-btn" id="tabRaw" role="tab" aria-selected="false">純淨 Markdown</button>
+            </div>
+            <div class="toolbar-right">
+              <div class="font-control" aria-label="字體大小調整">
+                <button type="button" id="btnFontDec" title="縮小字體">A-</button>
+                <span id="fontSizeLabel">16px</span>
+                <button type="button" id="btnFontInc" title="放大字體">A+</button>
+              </div>
+            </div>
           </div>
 
-          <div class="toolbar-right">
-            <div class="font-control" aria-label="字體大小調整">
-              <button type="button" id="btnFontDec" title="縮小字體">A-</button>
-              <span id="fontSizeLabel">16px</span>
-              <button type="button" id="btnFontInc" title="放大字體">A+</button>
+          <div class="module-checkbar hidden" id="moduleCheckbar" aria-label="六大模組完整度檢核"></div>
+
+          <div class="output-viewport" id="outputViewport">
+            <div class="empty-state" id="emptyState">
+              <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="12" y="10" width="48" height="52" rx="8" fill="#f2efe4" stroke="#1f3a56" stroke-width="2" />
+                <line x1="22" y1="24" x2="50" y2="24" stroke="#c39a4b" stroke-width="3" stroke-linecap="round" />
+                <line x1="22" y1="34" x2="46" y2="34" stroke="#9fb8c6" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="22" y1="42" x2="48" y2="42" stroke="#9fb8c6" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="22" y1="50" x2="38" y2="50" stroke="#9fb8c6" stroke-width="2.5" stroke-linecap="round" />
+              </svg>
+              <h3>準備好整理你的課堂筆記了嗎？</h3>
+              <p>貼上課堂素材並設定 Gemini API Key，系統會嚴格依照 TBCL 規範產出以下完整講義：</p>
+              <div class="roadmap-grid">
+                <div class="roadmap-item"><strong>TBCL 分級</strong>自動標註對應等級與 CEFR</div>
+                <div class="roadmap-item"><strong>1. 核心課文</strong>100% 保留原始敘事句串接</div>
+                <div class="roadmap-item"><strong>2. 核心詞彙</strong>純淨正體詞彙，無拼音雜訊</div>
+                <div class="roadmap-item"><strong>3. 情境對話</strong>主題句與全形 Ａ／Ｂ 輪次</div>
+                <div class="roadmap-item"><strong>4. 核心語法</strong>句型公式、原句與降維說明</div>
+                <div class="roadmap-item"><strong>5. 語法診斷室</strong>（x）偏誤與（o）正確對比</div>
+              </div>
             </div>
+
+            <div class="loading-state" id="loadingState" style="display: none;">
+              <div class="spinner"></div>
+              <div style="font-weight: 700; font-size: 1.05rem;">正在依 TBCL 規範整理講義……</div>
+              <div class="field-hint">正在進行句子保真篩選、語法提取與偏誤對比分析</div>
+            </div>
+
+            <div class="tea-error" id="errorState" style="display: none;">
+              <svg width="58" height="58" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M22 14 C22 10, 26 10, 26 6" stroke="#b86f6f" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M32 14 C32 10, 36 10, 36 6" stroke="#c39a4b" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M16 24 H44 V38 C44 46 38 50 30 50 C22 50 16 46 16 38 Z" fill="#f3e8ce" stroke="#6b3f36" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M44 28 H48 C52 28 54 30 54 34 C54 38 52 40 48 40 H44" stroke="#6b3f36" stroke-width="2.5" fill="none"/>
+                <line x1="12" y1="54" x2="48" y2="54" stroke="#6b3f36" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+              <h3>喝茶時間到了</h3>
+              <p id="errorSummary">暫時無法完成講義生成，請先稍作休息，再檢查一下金鑰或網路連線。</p>
+              <div class="tea-error-detail" id="errorDetail"></div>
+              <div class="tea-error-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="btnRetry">重新嘗試</button>
+                <button type="button" class="btn btn-gold btn-sm" id="btnFocusKey">檢查金鑰設定</button>
+              </div>
+            </div>
+
+            <div class="handout-root" id="previewContainer" style="display: none;"></div>
+            <textarea class="raw-markdown" id="rawContainer" readonly style="display: none;" aria-label="純淨 Markdown 內容"></textarea>
           </div>
         </div>
 
-        <div class="module-checkbar hidden" id="moduleCheckbar" aria-label="五大模組完整度檢核"></div>
-
-        <div class="output-viewport" id="outputViewport">
-          <!-- Initial Empty State -->
-          <div class="empty-state" id="emptyState">
-            <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="12" y="10" width="48" height="52" rx="8" fill="#f2efe4" stroke="#1f3a56" stroke-width="2" />
-              <line x1="22" y1="24" x2="50" y2="24" stroke="#c39a4b" stroke-width="3" stroke-linecap="round" />
-              <line x1="22" y1="34" x2="46" y2="34" stroke="#9fb8c6" stroke-width="2.5" stroke-linecap="round" />
-              <line x1="22" y1="42" x2="48" y2="42" stroke="#9fb8c6" stroke-width="2.5" stroke-linecap="round" />
-              <line x1="22" y1="50" x2="38" y2="50" stroke="#9fb8c6" stroke-width="2.5" stroke-linecap="round" />
-            </svg>
-            <h3>準備好整理你的課堂筆記了嗎？</h3>
-            <p>貼上課堂素材並設定 Gemini API Key，系統會嚴格依照 TBCL 規範產出以下完整講義：</p>
-            <div class="roadmap-grid">
-              <div class="roadmap-item"><strong>TBCL 分級</strong>自動標註對應等級與 CEFR</div>
-              <div class="roadmap-item"><strong>1. 核心課文</strong>100% 保留原始敘事句串接</div>
-              <div class="roadmap-item"><strong>2. 核心詞彙</strong>純淨正體詞彙，無拼音雜訊</div>
-              <div class="roadmap-item"><strong>3. 情境對話</strong>主題句與全形 Ａ／Ｂ 輪次</div>
-              <div class="roadmap-item"><strong>4. 核心語法</strong>句型公式、原句與降維說明</div>
-              <div class="roadmap-item"><strong>5. 語法診斷室</strong>（x）偏誤與（o）正確對比</div>
+        <!-- Sub-tab 2: Local TBCL Audit & Charts (NO AI) -->
+        <div class="audit-viewport" id="subpanelAudit" style="display: none;">
+          <div class="audit-card">
+            <h3>生成來源與原稿保真度稽核（僅留存於本站，不送入 PDF）</h3>
+            <div class="pipeline-grid">
+              <div class="pipeline-step"><strong>1. 原稿鎖定</strong><span id="pfRawChars">0 字</span></div>
+              <div class="pipeline-step"><strong>2. 結構化轉化</strong><span>六大模組輸出</span></div>
+              <div class="pipeline-step"><strong>3. 本地三軌查核</strong><span id="pfDbReady">無 AI 介入</span></div>
+              <div class="pipeline-step"><strong>4. 純淨交接</strong><span>僅六大模組進 PDF</span></div>
             </div>
           </div>
 
-          <!-- Loading State -->
-          <div class="loading-state" id="loadingState" style="display: none;">
-            <div class="spinner"></div>
-            <div style="font-weight: 700; font-size: 1.05rem;">正在依 TBCL 規範整理講義……</div>
-            <div class="field-hint">正在進行句子保真篩選、語法提取與偏誤對比分析</div>
-          </div>
-
-          <!-- Error State ("喝茶時間到了") -->
-          <div class="tea-error" id="errorState" style="display: none;">
-            <svg width="58" height="58" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M22 14 C22 10, 26 10, 26 6" stroke="#b86f6f" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M32 14 C32 10, 36 10, 36 6" stroke="#c39a4b" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M16 24 H44 V38 C44 46 38 50 30 50 C22 50 16 46 16 38 Z" fill="#f3e8ce" stroke="#6b3f36" stroke-width="2.5" stroke-linejoin="round"/>
-              <path d="M44 28 H48 C52 28 54 30 54 34 C54 38 52 40 48 40 H44" stroke="#6b3f36" stroke-width="2.5" fill="none"/>
-              <line x1="12" y1="54" x2="48" y2="54" stroke="#6b3f36" stroke-width="2.5" stroke-linecap="round"/>
-            </svg>
-            <h3>喝茶時間到了</h3>
-            <p id="errorSummary">暫時無法完成講義生成，請先稍作休息，再檢查一下金鑰或網路連線。</p>
-            <div class="tea-error-detail" id="errorDetail"></div>
-            <div class="tea-error-actions">
-              <button type="button" class="btn btn-primary btn-sm" id="btnRetry">重新嘗試</button>
-              <button type="button" class="btn btn-gold btn-sm" id="btnFocusKey">檢查金鑰設定</button>
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">原稿保真度</div>
+              <div class="kpi-val" id="kpiFidelity">—</div>
+              <div class="kpi-sub" id="kpiStripped">夾雜拼音/注音 0</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">目標級別適配率</div>
+              <div class="kpi-val" id="kpiFit">—</div>
+              <div class="kpi-sub" id="kpiWdi">加權難度 WDI —</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">表外詞率（多字/總計）</div>
+              <div class="kpi-val" id="kpiOut">—</div>
+              <div class="kpi-sub" id="kpiOutRate">表外率 —</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">詞彙多樣性 (TTR)</div>
+              <div class="kpi-val" id="kpiTtr">—</div>
+              <div class="kpi-sub" id="kpiGrammarHit">語法候選 0 項</div>
             </div>
           </div>
 
-          <!-- Rendered Preview -->
-          <div class="handout-root" id="previewContainer" style="display: none;"></div>
+          <div class="audit-card">
+            <h3>科學化分布與 OLS 回歸分析</h3>
+            <div class="chart-grid-2">
+              <div class="chart-box">
+                <div class="chart-title">詞彙軌等別分布（不重複詞條數）</div>
+                <svg id="svgBar" viewBox="0 0 420 220"></svg>
+              </div>
+              <div class="chart-box">
+                <div class="chart-title">累積覆蓋率曲線（CDF vs. 95% 閾值）</div>
+                <svg id="svgCdf" viewBox="0 0 420 220"></svg>
+              </div>
+            </div>
+            <div class="chart-box" style="margin-top: 10px;">
+              <div class="chart-title" id="regTitle">漢字軌：書面字頻 vs. 口語字頻 OLS 回歸散佈圖</div>
+              <svg id="svgScatter" viewBox="0 0 780 220"></svg>
+            </div>
+          </div>
 
-          <!-- Raw Markdown View -->
-          <textarea class="raw-markdown" id="rawContainer" readonly style="display: none;" aria-label="純淨 Markdown 內容"></textarea>
+          <div class="audit-card">
+            <div class="track-bar">
+              <div class="tabs">
+                <button type="button" class="tab-btn active" data-track="vocab">詞彙軌</button>
+                <button type="button" class="tab-btn" data-track="chars">漢字軌</button>
+                <button type="button" class="tab-btn" data-track="grammar">語法點軌</button>
+              </div>
+              <span class="field-hint">比對範圍：核心課文＋情境對話</span>
+            </div>
+            <div class="table-scroll">
+              <table class="audit-table">
+                <thead id="auditThead"></thead>
+                <tbody id="auditTbody">
+                  <tr><td colspan="4" style="color:var(--ink-muted);">完成講義生成後將自動執行本地三軌比對。</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
 
         <div class="output-footer-bar">
@@ -1496,7 +1551,7 @@
     </footer>
   </div>
 
-  <!-- Modal: How to Get API Key -->
+  <!-- Modals -->
   <div class="modal-backdrop" id="modalKeyHelp" role="dialog" aria-modal="true" aria-labelledby="modalKeyHelpTitle">
     <div class="modal">
       <div class="modal-header">
@@ -1505,44 +1560,13 @@
       </div>
       <div class="modal-body">
         <p style="margin-top: 0;">本網站為零成本靜態工具，每位使用者只需填入自己的免費 Gemini API Key，即可在個人免費額度內直接生成教材。</p>
-
-        <div class="step-card">
-          <div class="step-num">1</div>
-          <div>
-            <strong>前往 Google AI Studio</strong><br />
-            使用你的 Google 帳號登入 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="color: var(--navy); font-weight: 600;">Google AI Studio API Key 頁面</a>。
-          </div>
-        </div>
-
-        <div class="step-card">
-          <div class="step-num">2</div>
-          <div>
-            <strong>建立 API Key</strong><br />
-            點擊畫面中的「Create API key」按鈕，並選擇或建立一個專案，系統會產生一串以 <code>AIza</code> 開頭的文字，複製它。
-          </div>
-        </div>
-
-        <div class="step-card">
-          <div class="step-num">3</div>
-          <div>
-            <strong>貼回本網頁並儲存</strong><br />
-            將複製的金鑰貼上本頁上方的「你的 Gemini API Key」欄位，點選「儲存金鑰」，再按「驗證並載入模型」即可開始使用。
-          </div>
-        </div>
-
-        <div style="background: var(--sage-soft); border: 1px solid #b4d8c6; border-radius: var(--radius-sm); padding: 12px 14px; font-size: 0.86rem; color: #26593f;">
-          <strong>隱私與安全提醒：</strong>
-          <ul style="margin: 6px 0 0 18px; padding: 0;">
-            <li>你的金鑰只會保存在<strong>你自己這台裝置的瀏覽器本機</strong>（<code>localStorage</code>），不會上傳給任何人。</li>
-            <li>若使用公用電腦或教室電腦，使用完畢後請點擊「清除金鑰」。</li>
-            <li>切勿把自己的 API Key 直接貼到公開社群或截圖分享給他人。</li>
-          </ul>
-        </div>
+        <div class="step-card"><div class="step-num">1</div><div><strong>前往 Google AI Studio</strong><br />使用你的 Google 帳號登入 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="color: var(--navy); font-weight: 600;">Google AI Studio API Key 頁面</a>。</div></div>
+        <div class="step-card"><div class="step-num">2</div><div><strong>建立 API Key</strong><br />點擊「Create API key」並複製以 <code>AIza</code> 開頭的金鑰。</div></div>
+        <div class="step-card"><div class="step-num">3</div><div><strong>貼回本網頁並儲存</strong><br />貼上金鑰後點「儲存金鑰」，再按「驗證並載入模型」。</div></div>
       </div>
     </div>
   </div>
 
-  <!-- Modal: User Guide -->
   <div class="modal-backdrop" id="modalGuide" role="dialog" aria-modal="true" aria-labelledby="modalGuideTitle">
     <div class="modal">
       <div class="modal-header">
@@ -1550,27 +1574,19 @@
         <button type="button" class="modal-close" data-close="modalGuide" aria-label="關閉">&times;</button>
       </div>
       <div class="modal-body">
-        <p style="margin-top: 0;"><strong>華語學起來｜轉化筆記與教材生成</strong>會將雜亂的課堂隨手筆記、逐字稿或文章素材，自動轉化為符合 <strong>TBCL（臺灣華語文能力基準）</strong> 標準的純淨教學講義：</p>
+        <p style="margin-top: 0;">本系統採「AI 生成六大模組 → 本地 TBCL 三軌查核與圖表（留存本站）→ 僅六大模組送往 PDF 編輯」一條龍架構[cite: 12]。</p>
         <ol style="padding-left: 20px;">
-          <li><strong>TBCL 分級</strong>：於第一行標示對應級數、等級名稱與 CEFR 對照。</li>
-          <li><strong>核心課文 (Core Text)</strong>：將敘事、公告或情境句依語意串接成段落，100% 保留原句不改寫。</li>
-          <li><strong>核心詞彙 (Core Vocabulary)</strong>：以半形逗號加空格分隔，呈現純淨正體生詞。</li>
-          <li><strong>情境對話 (Situational Dialogue)</strong>：保留主題句與全形 <code>Ａ：</code>、<code>Ｂ：</code> 輪次，偏誤答句會自動移入語法診斷室。</li>
-          <li><strong>核心語法 (Core Grammar)</strong>：整理句型結構（全形 <code>＋</code>）、原始正確例句與降維說明。</li>
-          <li><strong>語法診斷室 (Grammar Diagnostics)</strong>：整理對比辨析、<code>（x）</code> 偏誤句、<code>（o）</code> 正確句與情境說明。</li>
+          <li><strong>TBCL 分級</strong>：標示對應級數、等級名稱與 CEFR 對照。</li>
+          <li><strong>1. 核心課文</strong>：100% 保留原始敘事句串接。</li>
+          <li><strong>2. 核心詞彙</strong>：半形逗號加空格分隔的純淨正體詞彙。</li>
+          <li><strong>3. 情境對話</strong>：主題句與全形 <code>Ａ：</code>、<code>Ｂ：</code> 輪次。</li>
+          <li><strong>4. 核心語法</strong>：句型公式、原句與降維說明。</li>
+          <li><strong>5. 語法診斷室</strong>：對比辨析、<code>（x）</code> 偏誤與 <code>（o）</code> 正確句。</li>
         </ol>
-        <p><strong>進階小技巧：</strong></p>
-        <ul style="padding-left: 20px;">
-          <li>可在「強調特定語法」欄位輸入如 <code>好幾＋量詞＋名詞</code>，系統會自動套用 <code>強調＋(...)</code> 指令強化「核心語法」與「語法診斷室」。</li>
-          <li>切換「純淨 Markdown」標籤可檢視與複製最原始的純淨文本，不含任何多餘 HTML 樣式。</li>
-          <li>點選「列印 / PDF」會自動隱藏輸入區與按鈕，直接輸出乾淨的 A4 講義版面。</li>
-          <li>右側的「A- / A+」可即時調整講義閱讀字級，方便投影教學或長輩學員閱讀。</li>
-        </ul>
       </div>
     </div>
   </div>
 
-  <!-- Modal: History -->
   <div class="modal-backdrop" id="modalHistory" role="dialog" aria-modal="true" aria-labelledby="modalHistoryTitle">
     <div class="modal">
       <div class="modal-header">
@@ -1587,139 +1603,35 @@
     </div>
   </div>
 
-  <!-- Toast Container -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <script>
     (function () {
       'use strict';
 
-      // ============================================================
-      // System Prompt for 華語學起來｜轉化筆記與教材生成
-      // ============================================================
+      const PDF_STUDIO_URL = './tbcl-pdf-review-main/index.html';
+      const PDF_PAYLOAD_KEY = 'imi_pdf_handoff_payload';
+
       const SYSTEM_INSTRUCTION = `# 華語學起來｜轉化筆記與教材生成
 
 你是一位「專業華語教學架構秘書」，負責將老師雜亂的「課堂隨手筆記」、上課紀錄或文章素材，轉化為結構嚴謹、符合 **TBCL（臺灣華語文能力基準）** 標準的專業教學講義。你的輸出必須 **100% 符合 TBCL PDF 解析程式（\`tryLocalParse\`）的固定格式與符號規格**，否則下一階段的 PDF 網站將無法讀取例句與說明。
 
 ## 觸發與輸入處理
-
   * 使用者直接貼上上課紀錄、課堂筆記或文章純文本時，立即執行轉化，禁止任何開場白、結語、說明或代碼圍欄（不要輸出 \`\`\`markdown）。
   * 若使用者輸入「\`強調＋(A語法名稱、B語法名稱...)\`」，在「4. 核心語法」與「5. 語法診斷室」模組中針對指定語法進行重點展開，但仍必須 100% 遵守下方格式規格。
 
 ## 核心最高指導原則：零干擾原則 (Zero Interference Principle)
+1. 內容 100% 保真（防 AI 幻覺）：嚴禁修改、潤飾、增刪或重寫老師與學生的原始句子與措辭；學生偏誤句一律移入「5. 語法診斷室」作為 \`（x）\` 對比案例。
+2. 排版與文字純淨：一律使用「臺灣正體中文」，嚴禁夾雜拼音、注音或外語翻譯；嚴格排除「有＋動詞」與「用＋動詞」。
 
-1.  **內容 100% 保真（防 AI 幻覺）**：
-      * 合成核心課文與情境對話時，**嚴禁修改、潤飾、增刪或重寫**老師與學生的原始句子與措辭（僅去除夾雜在漢字旁的拼音、注音標記與明顯的語法講解/偏誤標註）。
-      * 錯誤的句子（如學生偏誤句、Ｂ1 錯誤示範）不得留在核心課文或情境對話中，一律移入「5. 語法診斷室」作為 \`（x）\` 對比案例。
-2.  **排版與文字純淨**：
-      * 一律使用「臺灣正體中文」。
-      * 所有輸出區塊中的漢字必須純淨，嚴禁在字裡行間夾雜漢語拼音、注音符號或外語翻譯（括號內的模組英文標題如 \`(Core Text)\`、第一行英文等級名稱如 \`(Intermediate)\`，以及語法情境標註如 \`(下班與工作結束)\` 除外）。
-      * **嚴禁**在任何欄位標籤或內容中使用粗體 \`**\`、斜體 \`*\`（僅規定之項目符號開頭 \`* \` 除外）、數字編號或反引號 \`\`\`。
-3.  **語法精準鐵律**：嚴格排除「有＋動詞」與「用＋動詞」等不合規範的語法誤導學生。
+## 逐項格式硬性規定
+1. 第一行 TBCL 分級：\`TBCL 第 X 級 / 等級名稱 (英文等級名稱)\`。
+2. 五大模組標題：\`### 1. 核心課文 (Core Text)\`、\`### 2. 核心詞彙 (Core Vocabulary)\`、\`### 3. 情境對話 (Situational Dialogue)\`、\`### 4. 核心語法 (Core Grammar)\`、\`### 5. 語法診斷室 (Grammar Diagnostics)\`。
+3. 模組 2 核心詞彙：半形逗號加空格 \`, \` 分隔。
+4. 模組 3 情境對話：\`主題：...\`、全形 \`Ａ：\`／\`Ｂ：\`、組間 \`---\`。
+5. 模組 4 核心語法：\`語法：...\`、\`* 例句：...\`、\`* 說明：...\`、區塊尾 \`---\`。
+6. 模組 5 語法診斷室：\`【辨析主題】：...\`、\`（x）\`、\`（o）\`、\`* 情境說明：...\`。`;
 
-## 輸出格式範本（100% 依此結構、標題、星號項目符號與分隔線輸出；嚴禁將範本中的例句或生詞混入實際教材）
-
-TBCL 第 4 級 / 進階級 (Intermediate)
-
-### 1. 核心課文 (Core Text)
-Ａ：你今天怎麼樣？
-Ｂ：還好，謝謝。你呢？
-Ａ：我今天也還好。因為我昨天下午一點四十分應該從高雄機場到上海浦東機場，但是昨天下非常大的雨，飛機就誤點了，所以我又忙又累。
-Ｂ：對啊，昨天真的下非常大的雨，我也又忙又累，因為我的房間漏水了。
-Ａ：高雄昨天和今天都有豪雨假。可是香港和上海的天氣都非常好。
-Ｂ：真的假的？！太好了，是好天氣。
-
-### 2. 核心詞彙 (Core Vocabulary)
-誤點, 討厭, 通常, 常常, 應該, 或是, 還是, 機場, 漏水, 颱風假, 豪雨假, 暴雪假, 護理師, 辛苦, 說得好, 累, 下雨, 飯店, 房間, 房子, 雪, 雪人, 冰, 寶貝, 寶武鋼鐵集團公司, 包包, 工作, 小姐
-
-### 3. 情境對話 (Situational Dialogue)
-主題：在英國，會有豪雨假嗎
-Ａ：請你再說一次。
-Ｂ：在英國，會有豪雨假嗎？
-Ａ：在英國，不會有豪雨假。在英國，會有暴雪假。
----
-主題：漏水太討厭了
-Ａ：漏水太討厭了。
-Ｂ：飛機誤點也非常討厭。
-Ａ：我也覺得。
----
-主題：你女朋友也有豪雨假嗎
-Ａ：你女朋友也有豪雨假嗎？
-Ｂ：她今天沒有工作。
-Ａ：我姊姊是護理師，她常常沒有豪雨假或是颱風假。
-Ｂ：他們很辛苦。
-Ａ：對啊，他們很辛苦。
-
-### 4. 核心語法 (Core Grammar)
-語法：應該
-* 例句：我昨天下午一點四十分應該從高雄機場到上海浦東機場，但是昨天下非常大的雨，飛機就誤點了。
-* 說明：表示按照原本的計畫或是道理，事情本來是要這樣發生的，但後來可能改變了。
----
-
-語法：又...又...
-* 例句：因為昨天下非常大的雨，飛機就誤點了，所以我又忙又累。
-* 例句：我也又忙又累，因為我的房間漏水了。
-* 說明：表示兩個情況同時在一個人或是一件事上發生。
----
-
-語法：常常
-* 例句：我姊姊是護理師，她常常沒有豪雨假或是颱風假。
-* 說明：表示一件事情發生的次數很多，但不一定有固定的時間或習慣。
----
-
-語法：通常
-* 例句：護理師的工作通常很辛苦。
-* 說明：表示在大部分的情況下事情都是這樣的，有一種固定的規律。
----
-
-語法：辛苦了 (下班與工作結束)
-* 例句：辛苦了，明天見。
-* 說明：看到別人工作結束或是做完一件很累的事情時，對他說的話，表示感謝他的努力。
----
-
-語法：辛苦了 (感謝準備食物)
-* 例句：辛苦了，很好吃。
-* 說明：這是對幫你準備食物的人說的話，表示感謝他花時間為你做這麼好吃的東西。
----
-
-### 5. 語法診斷室 (Grammar Diagnostics)
-【辨析主題】：或是 vs 還是
-我姊姊是護理師，她常常沒有豪雨假還是颱風假。（x）
-我姊姊是護理師，她常常沒有豪雨假或是颱風假。（o）
-* 情境說明：如果你要告訴別人有這兩個選擇，用「或是」。如果你是在問問題，要別人選一個，才用「還是」。
-
-## 逐項格式硬性規定（嚴格對應 PDF 網站的解析規則）
-
-1. **第一行 TBCL 分級**：固定格式為 \`TBCL 第 X 級 / 等級名稱 (英文等級名稱)\`，例如 \`TBCL 第 4 級 / 進階級 (Intermediate)\`。接著空一行，再輸出 \`### 1. 核心課文 (Core Text)\`。
-2. **五大模組標題必須逐字一致**：
-   * \`### 1. 核心課文 (Core Text)\`
-   * \`### 2. 核心詞彙 (Core Vocabulary)\`
-   * \`### 3. 情境對話 (Situational Dialogue)\`
-   * \`### 4. 核心語法 (Core Grammar)\`
-   * \`### 5. 語法診斷室 (Grammar Diagnostics)\`
-3. **模組 1 核心課文（方案 A：單一主軸＋嚴格互斥分流）**：先依四維一致性（時間、地點、人物、主題）挑出份量最完整、連貫度最高的一個單一主軸（建議約 150～250 字／單一主題，且將同一主軸分散前後的相關句子一併歸隊）；原素材若為對話，逐行保留全形 \`Ａ：\`、\`Ｂ：\`（冒號後不加空格）；若為公告或敘事文章，則保留原句整合成段落。**已放入模組 1 的句子，嚴禁在模組 3 重複出現。**
-4. **模組 2 核心詞彙**：全部排在同一行，僅放純中文字詞，詞與詞之間固定使用半形逗號加一個空格 \`, \`（**嚴禁**使用全形逗號 \`，\`，因 PDF 網站僅切分 \`,\`、\`、\` 與換行），行尾不加逗號或句號。
-5. **模組 3 情境對話（與模組 1 嚴格互斥，零重複）**：
-   * 其餘非主軸或不同主題的內容各自切分成獨立主題區塊，**嚴禁重複納入任何已出現在模組 1 核心課文的句子**；若片段僅有一句且無對方輪次，依零干擾原則單獨保留，不自行編造問句。
-   * 每組開頭固定為 \`主題：...\`（全形冒號，**句尾不加問號**）。
-   * 對話固定使用全形 \`Ａ：\`、\`Ｂ：\`（全形冒號，不加空格）。
-   * 組與組之間以單獨一行 \`---\` 分隔，\`---\` 上下**不留空行**；最後一組結尾**不加 \`---\`**。
-6. **模組 4 核心語法（最關鍵，完全對應 \`startsWith('* 例句：')\` 與 \`/^\* (說明|说明)：/\`）**：
-   * 每個語法點獨立成塊，開頭固定為 \`語法：...\`（全形冒號，無編號、無項目符號、無粗體、嚴禁出現斜線 \`/\` 或 \`vs\`）。填空型句型使用三個半形點 \`...\`（例如 \`又...又...\`）；同一詞彙若有多種情境，拆成獨立區塊並加半形空格與半形括號註明（例如 \`辛苦了 (下班與工作結束)\`）。
-   * 例句行**必須**逐字以 **\`* 例句：\`** 開頭（半形星號 \`*\` ＋ 一個半形空格 ＋ \`例句\` ＋ **全形冒號 \`：\`**）。**嚴禁**改用連字號 \`- 例句：\`、數字編號或省略 \`* \`！多個例句須逐行重複 \`* 例句：\`。
-   * 例句內容必須是乾淨的獨立直述句，**嚴禁夾帶 \`Ａ：\`／\`Ｂ：\` 對話標籤或任何半形／全形冒號 \`:\`／\`：\`**（避免 PDF 網站誤判成對話框）。
-   * 說明行**必須**逐字以 **\`* 說明：\`** 開頭（半形星號 \`*\` ＋ 一個半形空格 ＋ \`說明\` ＋ **全形冒號 \`：\`**）。**嚴禁**改用連字號 \`- 說明：\`！內容使用淺顯易懂的白話「降維解釋」，避免艱澀學術術語。
-   * 每個語法區塊結束後，**必須加上單獨一行 \`---\`**（與 PDF 網站 \`sec4.split('---')\` 完全對應）。
-   * **禁止**在「4. 核心語法」中輸出 \`句型重組測驗\`、\`Q1\`、\`Answer\` 等 PDF 網站無法解析的額外欄位。
-7. **模組 5 語法診斷室（完全對應 \`/^【辨析主[題题]】：/\` 與 \`/^\* 情境[說说]明：/\`）**：
-   * 開頭固定為 \`【辨析主題】：詞彙A vs 詞彙B\`（全形方括號＋全形冒號）。
-   * 第二行寫誤用完整句，句尾固定加上全形括號與**小寫**英文字母 \`（x）\`。
-   * 第三行寫正確完整句，句尾固定加上全形括號與**小寫**英文字母 \`（o）\`。
-   * 第四行**必須**逐字以 **\`* 情境說明：\`** 開頭（半形星號 \`*\` ＋ 一個半形空格 ＋ \`情境說明\` ＋ **全形冒號 \`：\`**）。**嚴禁**改用連字號 \`- 情境說明：\`！且 \`* 情境說明：\` 內文**嚴禁**出現 \`（x）\`、\`(x)\`、\`（o）\`、\`(o)\` 字樣，以免 PDF 網站誤覆蓋錯誤句或正確句。
-   * 若有多組辨析主題，組與組之間空一行；最後一組結尾不加 \`---\`。
-8. **絕對禁止**：禁止在第一行之前或最後一行之後輸出任何寒暄、說明、註解、外層 \`\`\`markdown 代碼圍欄或 JSON。`;
-
-      // Sample teacher note for instant first-time test
       const SAMPLE_NOTE = `【公告】
 這次活動我們準備了好幾份獎品，還有現金獎金。
 只要參加比賽，隨時都可以來櫃臺領取紀念品。
@@ -1745,7 +1657,6 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
 獎金（錢） vs 獎品（東西、禮品）
 目的（想達到的目標） vs 目的地（要去的地方）`;
 
-      // Storage Keys
       const STORAGE_KEYS = {
         apiKey: 'imi_tbcl_gemini_api_key',
         model: 'imi_tbcl_gemini_model',
@@ -1753,18 +1664,28 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
         fontSize: 'imi_tbcl_font_size',
         history: 'imi_tbcl_history'
       };
-
       const MAX_HISTORY = 10;
 
-      // State
       let currentMarkdown = '';
       let currentAbortController = null;
       let timerInterval = null;
       let apiPanelExpanded = true;
+      let activeSubtab = 'lecture';
       let activeTab = 'preview';
+      let activeTrack = 'vocab';
       let fontSize = 16;
+      let lastAudit = null;
 
-      // DOM References
+      const db = {
+        vocab: [],
+        chars: [],
+        grammar: [],
+        vocabMap: new Map(),
+        charMap: new Map(),
+        maxWordLen: 1,
+        ready: false
+      };
+
       const els = {
         apiSummaryToggle: document.getElementById('apiSummaryToggle'),
         apiBody: document.getElementById('apiBody'),
@@ -1772,6 +1693,7 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
         apiStatusBadge: document.getElementById('apiStatusBadge'),
         apiStatusText: document.getElementById('apiStatusText'),
         activeModelDisplay: document.getElementById('activeModelDisplay'),
+        dbStatusText: document.getElementById('dbStatusText'),
         apiKeyInput: document.getElementById('apiKeyInput'),
         btnToggleKeyVisibility: document.getElementById('btnToggleKeyVisibility'),
         modelSelect: document.getElementById('modelSelect'),
@@ -1787,7 +1709,6 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
         historyCount: document.getElementById('historyCount'),
         historyList: document.getElementById('historyList'),
         btnClearHistory: document.getElementById('btnClearHistory'),
-
         dropZone: document.getElementById('dropZone'),
         fileInput: document.getElementById('fileInput'),
         notesInput: document.getElementById('notesInput'),
@@ -1798,17 +1719,19 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
         btnGenerate: document.getElementById('btnGenerate'),
         btnCancel: document.getElementById('btnCancel'),
         genTimer: document.getElementById('genTimer'),
-
+        btnCopyMd: document.getElementById('btnCopyMd'),
+        btnSendPdf: document.getElementById('btnSendPdf'),
+        subtabLecture: document.getElementById('subtabLecture'),
+        subtabAudit: document.getElementById('subtabAudit'),
+        syncBadge: document.getElementById('syncBadge'),
+        subpanelLecture: document.getElementById('subpanelLecture'),
+        subpanelAudit: document.getElementById('subpanelAudit'),
         tabPreview: document.getElementById('tabPreview'),
         tabRaw: document.getElementById('tabRaw'),
         btnFontDec: document.getElementById('btnFontDec'),
         btnFontInc: document.getElementById('btnFontInc'),
         fontSizeLabel: document.getElementById('fontSizeLabel'),
-        btnCopyMd: document.getElementById('btnCopyMd'),
-        btnDownloadMd: document.getElementById('btnDownloadMd'),
-        btnPrintPdf: document.getElementById('btnPrintPdf'),
         moduleCheckbar: document.getElementById('moduleCheckbar'),
-
         emptyState: document.getElementById('emptyState'),
         loadingState: document.getElementById('loadingState'),
         errorState: document.getElementById('errorState'),
@@ -1819,13 +1742,22 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
         previewContainer: document.getElementById('previewContainer'),
         rawContainer: document.getElementById('rawContainer'),
         outputStats: document.getElementById('outputStats'),
-
+        pfRawChars: document.getElementById('pfRawChars'),
+        pfDbReady: document.getElementById('pfDbReady'),
+        kpiFidelity: document.getElementById('kpiFidelity'),
+        kpiStripped: document.getElementById('kpiStripped'),
+        kpiFit: document.getElementById('kpiFit'),
+        kpiWdi: document.getElementById('kpiWdi'),
+        kpiOut: document.getElementById('kpiOut'),
+        kpiOutRate: document.getElementById('kpiOutRate'),
+        kpiTtr: document.getElementById('kpiTtr'),
+        kpiGrammarHit: document.getElementById('kpiGrammarHit'),
+        regTitle: document.getElementById('regTitle'),
+        auditThead: document.getElementById('auditThead'),
+        auditTbody: document.getElementById('auditTbody'),
         toastContainer: document.getElementById('toastContainer')
       };
 
-      // ============================================================
-      // Utility Helpers
-      // ============================================================
       function showToast(msg, isError) {
         const div = document.createElement('div');
         div.className = 'toast' + (isError ? ' error' : '');
@@ -1866,19 +1798,11 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
       }
 
       function getSelectedModel() {
-        const val = els.modelSelect.value;
-        if (val === '__custom__') {
-          return (els.customModelInput.value || '').trim();
-        }
-        return val;
+        return els.modelSelect.value === '__custom__' ? (els.customModelInput.value || '').trim() : els.modelSelect.value;
       }
 
       function updateApiStatus(type, text) {
-        els.apiStatusBadge.className = 'status-badge ' + (
-          type === 'ready' ? 'status-ready' :
-          type === 'error' ? 'status-error' :
-          'status-empty'
-        );
+        els.apiStatusBadge.className = 'status-badge ' + (type === 'ready' ? 'status-ready' : type === 'error' ? 'status-error' : 'status-empty');
         els.apiStatusText.textContent = text;
         const model = getSelectedModel();
         els.activeModelDisplay.textContent = (type === 'ready' && model) ? `目前模型：${model}` : '';
@@ -1894,76 +1818,45 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
       function updateCharCount() {
         const len = els.notesInput.value.length;
         els.charCount.textContent = len.toLocaleString('zh-TW') + ' 字';
+        els.pfRawChars.textContent = `${len} 字`;
       }
 
       function populateModelSelect(models, preferred) {
         const prev = preferred || localStorage.getItem(STORAGE_KEYS.model) || 'gemini-3.5-flash-lite';
         els.modelSelect.innerHTML = '';
-
-        const uniqueModels = Array.from(new Set(models));
-        uniqueModels.forEach(m => {
+        Array.from(new Set(models)).forEach(m => {
           const opt = document.createElement('option');
           opt.value = m;
           opt.textContent = m;
           els.modelSelect.appendChild(opt);
         });
-
         const customOpt = document.createElement('option');
         customOpt.value = '__custom__';
         customOpt.textContent = '手動輸入其他模型名稱...';
         els.modelSelect.appendChild(customOpt);
-
-        if (uniqueModels.includes(prev)) {
+        if (Array.from(els.modelSelect.options).some(o => o.value === prev)) {
           els.modelSelect.value = prev;
           els.customModelWrap.classList.remove('show');
-        } else if (prev && prev !== '__custom__' && models.length > 0 && !uniqueModels.includes(prev)) {
-          els.modelSelect.value = uniqueModels[0];
-          els.customModelWrap.classList.remove('show');
         } else {
-          els.modelSelect.value = uniqueModels[0] || '__custom__';
+          els.modelSelect.value = models[0] || '__custom__';
         }
       }
 
-      // ============================================================
-      // Modal Management
-      // ============================================================
-      function openModal(id) {
-        const modal = document.getElementById(id);
-        if (modal) modal.classList.add('open');
-      }
+      function openModal(id) { document.getElementById(id)?.classList.add('open'); }
+      function closeModal(id) { document.getElementById(id)?.classList.remove('open'); }
 
-      function closeModal(id) {
-        const modal = document.getElementById(id);
-        if (modal) modal.classList.remove('open');
-      }
+      document.querySelectorAll('.modal-close').forEach(btn => btn.addEventListener('click', () => closeModal(btn.dataset.close)));
+      document.querySelectorAll('.modal-backdrop').forEach(backdrop => backdrop.addEventListener('click', e => { if (e.target === backdrop) backdrop.classList.remove('open'); }));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open')); });
 
-      document.querySelectorAll('.modal-close').forEach(btn => {
-        btn.addEventListener('click', () => closeModal(btn.dataset.close));
-      });
-
-      document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
-        backdrop.addEventListener('click', (e) => {
-          if (e.target === backdrop) backdrop.classList.remove('open');
-        });
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
-        }
-      });
-
-      // ============================================================
-      // History Management (localStorage)
-      // ============================================================
       function loadHistory() {
         try {
           const parsed = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || '[]');
           return Array.isArray(parsed) ? parsed : [];
-        } catch {
-          return [];
-        }
+        } catch { return []; }
       }
+
+      function renderHistoryBadge() { els.historyCount.textContent = String(loadHistory().length); }
 
       function saveHistoryItem(notePreview, emphasis, markdown, model) {
         const items = loadHistory();
@@ -1978,17 +1871,8 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
           markdown,
           rawNote: notePreview
         });
-        const trimmed = items.slice(0, MAX_HISTORY);
-        try {
-          localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(trimmed));
-        } catch {
-          // ignore quota overflow silently
-        }
+        try { localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(items.slice(0, MAX_HISTORY))); } catch {}
         renderHistoryBadge();
-      }
-
-      function renderHistoryBadge() {
-        els.historyCount.textContent = String(loadHistory().length);
       }
 
       function renderHistoryModal() {
@@ -2001,18 +1885,9 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
         items.forEach(item => {
           const row = document.createElement('div');
           row.className = 'history-item';
-
           const meta = document.createElement('div');
           meta.className = 'history-item-meta';
-          const titleEl = document.createElement('div');
-          titleEl.className = 'history-item-title';
-          titleEl.textContent = item.title;
-          const subEl = document.createElement('div');
-          subEl.className = 'history-item-sub';
-          subEl.textContent = `${item.createdAt}${item.noteSnippet ? ' ｜ ' + item.noteSnippet + '...' : ''}`;
-          meta.appendChild(titleEl);
-          meta.appendChild(subEl);
-
+          meta.innerHTML = `<div class="history-item-title">${escapeHtml(item.title)}</div><div class="history-item-sub">${escapeHtml(item.createdAt)}${item.noteSnippet ? ' ｜ ' + escapeHtml(item.noteSnippet) + '...' : ''}</div>`;
           const btns = document.createElement('div');
           btns.style.display = 'flex';
           btns.style.gap = '6px';
@@ -2022,12 +1897,10 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
           loadBtn.className = 'btn btn-sm btn-primary';
           loadBtn.textContent = '載入';
           loadBtn.addEventListener('click', () => {
-            if (item.rawNote) {
-              els.notesInput.value = item.rawNote;
-              updateCharCount();
-            }
+            if (item.rawNote) { els.notesInput.value = item.rawNote; updateCharCount(); }
             els.emphasisInput.value = item.emphasis || '';
             displayOutput(item.markdown);
+            runLocalAudit(item.rawNote || els.notesInput.value, item.markdown);
             closeModal('modalHistory');
             showToast('已載入歷史講義');
           });
@@ -2052,82 +1925,276 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
       }
 
       // ============================================================
-      // API Verification & Live Model Loading
+      // Local TBCL Databases (NO AI)
       // ============================================================
-      async function verifyAndLoadModels() {
-        const key = (els.apiKeyInput.value || '').trim();
-        if (!key) {
-          updateApiStatus('error', '請先貼上 API Key');
-          showToast('請先輸入你的 Gemini API Key', true);
-          els.apiKeyInput.focus();
-          return;
+      function unwrapArray(d) {
+        if (Array.isArray(d)) return d;
+        if (d && typeof d === 'object') {
+          for (const k of ['data', 'items', 'rows', 'records', 'vocab', 'char', 'chars', 'grammar']) {
+            if (Array.isArray(d[k])) return d[k];
+          }
+          const first = Object.values(d).find(Array.isArray);
+          if (first) return first;
+        }
+        return null;
+      }
+
+      async function loadLocalDatabases() {
+        const targets = [
+          ['vocab', './tbcl-vocab-2026.json'],
+          ['chars', './tbcl-char-111.json'],
+          ['grammar', './tbcl-grammar-112.json']
+        ];
+        const parts = [];
+        let okCount = 0;
+
+        for (const [key, url] of targets) {
+          try {
+            const res = await fetch(`${url}?v=${Date.now()}`, { cache: 'no-store' });
+            if (!res.ok) { parts.push(`${key}:HTTP ${res.status}`); continue; }
+            const arr = unwrapArray(await res.json());
+            if (!arr) { parts.push(`${key}:格式錯`); continue; }
+            db[key] = arr;
+            okCount++;
+            parts.push(`${key}:${arr.length}筆`);
+          } catch {
+            parts.push(`${key}:解析錯`);
+          }
         }
 
-        els.btnVerifyKey.disabled = true;
-        els.btnVerifyKey.textContent = '驗證中...';
-
-        try {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}&pageSize=100`;
-          const res = await fetch(url);
-          const data = await res.json().catch(() => ({}));
-
-          if (!res.ok) {
-            const errMsg = data?.error?.message || `HTTP ${res.status}`;
-            throw new Error(errMsg);
+        db.vocabMap.clear();
+        let maxLen = 1;
+        for (const item of db.vocab) {
+          const rawWord = String(item['詞語'] || item.word || item.text || '').trim();
+          if (!rawWord) continue;
+          const variants = rawWord.replace(/\d+$/, '').split(/[／/]/).map(s => s.trim()).filter(Boolean);
+          const entry = {
+            seq: item['序號'] || item.seq || '',
+            word: rawWord,
+            level: item['等級'] || item.level || '',
+            zy: item['注音'] || item.zy || '',
+            py: item['漢語拼音'] || item.py || ''
+          };
+          for (const v of variants) {
+            if (!db.vocabMap.has(v)) db.vocabMap.set(v, entry);
+            if (v.length > maxLen) maxLen = v.length;
           }
+        }
+        db.maxWordLen = Math.min(maxLen, 8);
 
-          const rawModels = Array.isArray(data.models) ? data.models : [];
-          const excludedKeywords = ['embedding', 'aqa', 'imagen', 'veo', 'tts', 'audio', 'robotics', 'computer-use', 'lyria', 'learnlm', 'bisect', 'transcribe'];
-
-          const usable = rawModels
-            .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
-            .map(m => String(m.name || '').replace(/^models\//, ''))
-            .filter(name => name.startsWith('gemini-') && !excludedKeywords.some(k => name.toLowerCase().includes(k)));
-
-          if (usable.length === 0) {
-            throw new Error('金鑰有效，但未取得可用的 Gemini 文字生成模型清單，請改用手動輸入模型名稱。');
-          }
-
-          // Sort preference: stable flash first, newer versions higher
-          usable.sort((a, b) => {
-            const score = (n) => {
-              let s = 0;
-              const match = n.match(/gemini-(\d+(?:\.\d+)?)/i);
-              if (match) s += parseFloat(match[1]) * 100;
-              if (n.includes('flash')) s += 40;
-              if (n.includes('pro')) s += 20;
-              if (n.includes('preview') || n.includes('exp')) s -= 15;
-              if (n.includes('lite')) s -= 10;
-              return s;
-            };
-            return score(b) - score(a);
+        db.charMap.clear();
+        for (const item of db.chars) {
+          const ch = String(item.char || item['漢字'] || '').trim();
+          if (!ch) continue;
+          db.charMap.set(ch, {
+            char: ch,
+            band: item.band || '',
+            level: item.level || '',
+            writtenFreq: Number(item.writtenFreq || 0),
+            spokenFreq: Number(item.spokenFreq || 0)
           });
+        }
 
-          localStorage.setItem(STORAGE_KEYS.apiKey, key);
-          localStorage.setItem(STORAGE_KEYS.modelsCache, JSON.stringify(usable));
+        db.ready = okCount === 3;
+        els.dbStatusText.textContent = `TBCL 本地庫：${parts.join(' | ')}`;
+        els.pfDbReady.textContent = db.ready ? '三軌已就緒' : '部分未載入';
+      }
 
-          const preferred = usable.includes('gemini-3.5-flash-lite') ? 'gemini-3.5-flash-lite' : usable[0];
-          populateModelSelect(usable, preferred);
-          localStorage.setItem(STORAGE_KEYS.model, getSelectedModel());
+      function levelRank(str = '') {
+        const m = String(str).match(/([1-7])/);
+        return m ? Number(m[1]) : 99;
+      }
 
-          updateApiStatus('ready', `金鑰有效（共載入 ${usable.length} 個模型）`);
-          showToast(`驗證成功！已載入 ${usable.length} 個可用模型`);
-        } catch (err) {
-          updateApiStatus('error', '金鑰驗證失敗');
-          showToast('驗證失敗：' + (err.message || '請確認金鑰與網路狀態'), true);
-        } finally {
-          els.btnVerifyKey.disabled = false;
-          els.btnVerifyKey.textContent = '驗證並載入模型';
+      function extractSixModulesMarkdown(md) {
+        const m = md.match(/(?:^|\n)(?:TBCL\s*第|#{1,3}\s*1\.\s*核心課文)[\s\S]*/);
+        return (m ? m[0] : md).trim();
+      }
+
+      function extractAuditText(md, rawFallback) {
+        const s1 = md.match(/###\s*1\.\s*核心課文[\s\S]*?(?=\n###\s*2\.|$)/);
+        const s3 = md.match(/###\s*3\.\s*情境對話[\s\S]*?(?=\n###\s*4\.|$)/);
+        const text = [s1 ? s1[0] : '', s3 ? s3[0] : '']
+          .join('\n')
+          .replace(/###\s*\d\.\s*[^\n]+/g, '')
+          .replace(/主題：[^\n]+/g, '')
+          .replace(/^[ＡＢAB]：/gm, '')
+          .replace(/---/g, '')
+          .trim();
+        return text || rawFallback;
+      }
+
+      function computeOls(pts) {
+        const n = pts.length;
+        if (n < 2) return { a: 1, b: 0, r2: 0, pts };
+        const mx = pts.reduce((s, p) => s + p.x, 0) / n;
+        const my = pts.reduce((s, p) => s + p.y, 0) / n;
+        let num = 0, dx2 = 0, dy2 = 0;
+        for (const p of pts) {
+          const dx = p.x - mx, dy = p.y - my;
+          num += dx * dy; dx2 += dx * dx; dy2 += dy * dy;
+        }
+        const a = dx2 ? num / dx2 : 0;
+        const b = my - a * mx;
+        const r2 = (dx2 && dy2) ? Math.pow(num / Math.sqrt(dx2 * dy2), 2) : 0;
+        return { a, b, r2, pts };
+      }
+
+      function runLocalAudit(rawText, markdown) {
+        const auditText = extractAuditText(markdown, rawText);
+        const vocabCounts = new Map();
+        let i = 0;
+        while (i < auditText.length) {
+          const ch = auditText[i];
+          if (!/[\u4e00-\u9fff]/.test(ch)) { i++; continue; }
+          let matched = null, lenMatched = 1;
+          const maxL = Math.min(db.maxWordLen, auditText.length - i);
+          for (let l = maxL; l >= 2; l--) {
+            const sub = auditText.slice(i, i + l);
+            if (db.vocabMap.has(sub)) { matched = db.vocabMap.get(sub); lenMatched = l; break; }
+          }
+          if (!matched && db.vocabMap.has(ch)) matched = db.vocabMap.get(ch);
+          const key = matched ? matched.word : ch;
+          const prev = vocabCounts.get(key) || { text: key, count: 0, out: !matched, entry: matched || null };
+          prev.count += 1;
+          vocabCounts.set(key, prev);
+          i += lenMatched;
+        }
+        const vocabRows = [...vocabCounts.values()].sort((a, b) => (b.out - a.out) || (b.count - a.count));
+
+        const charCounts = new Map();
+        for (const ch of [...auditText].filter(c => /[\u4e00-\u9fff]/.test(c))) {
+          const prev = charCounts.get(ch) || { char: ch, count: 0, entry: db.charMap.get(ch) || null };
+          prev.count += 1;
+          charCounts.set(ch, prev);
+        }
+        const charRows = [...charCounts.values()].sort((a, b) => b.count - a.count);
+
+        const grammarHits = [];
+        for (const g of db.grammar) {
+          const kws = Array.isArray(g.keywords) ? g.keywords : [];
+          const hit = kws.filter(k => k && k !== '--' && auditText.includes(k));
+          if (hit.length) grammarHits.push({ ...g, matchedKw: hit });
+        }
+
+        const levelMatch = markdown.match(/TBCL\s*第\s*([1-7])\s*級/);
+        const targetLevel = levelMatch ? Number(levelMatch[1]) : 4;
+        const uniqueTotal = vocabRows.length;
+        const tokenTotal = vocabRows.reduce((s, r) => s + r.count, 0);
+        const outRows = vocabRows.filter(r => r.out);
+        const outMulti = outRows.filter(r => [...r.text].length >= 2).length;
+        const outRate = uniqueTotal ? (outRows.length / uniqueTotal) * 100 : 0;
+        const ttr = tokenTotal ? uniqueTotal / tokenTotal : 0;
+
+        let fitCount = 0, wSum = 0, wTok = 0;
+        const buckets = new Map();
+        for (const r of vocabRows) {
+          const lbl = r.out ? '表外' : (r.entry.level || '未標示');
+          buckets.set(lbl, (buckets.get(lbl) || 0) + 1);
+          const rank = r.out ? 8 : levelRank(r.entry.level);
+          if (!r.out && rank <= targetLevel) fitCount++;
+          if (!r.out && rank <= 7) { wSum += rank * r.count; wTok += r.count; }
+        }
+        const fitRate = uniqueTotal ? (fitCount / uniqueTotal) * 100 : 0;
+        const wdi = wTok ? wSum / wTok : 0;
+
+        const normRaw = [...new Set([...rawText.replace(/[A-Za-zāáǎàēéěèīíǐìōóǒòūúüǖǘǚǜńňǹ\s\p{P}]/gu, '')])];
+        const normAudit = auditText.replace(/[A-Za-zāáǎàēéěèīíǐìōóǒòūúüǖǘǚǜńňǹ\s\p{P}]/gu, '');
+        const fidelity = normRaw.length ? (normRaw.filter(c => normAudit.includes(c)).length / normRaw.length) * 100 : 100;
+        const stripped = (rawText.match(/[A-Za-zāáǎàēéěèīíǐìōóǒòūúüǖǘǚǜńňǹ]+/g) || []).length;
+
+        const pts = charRows
+          .filter(r => r.entry && (r.entry.writtenFreq > 0 || r.entry.spokenFreq > 0))
+          .map(r => ({ x: Math.log10(r.entry.writtenFreq + 1), y: Math.log10(r.entry.spokenFreq + 1) }));
+        const reg = computeOls(pts);
+
+        lastAudit = { targetLevel, vocabRows, charRows, grammarHits, buckets: [...buckets.entries()].sort((a, b) => levelRank(a[0]) - levelRank(b[0])), reg };
+
+        els.kpiFidelity.textContent = `${fidelity.toFixed(1)}%`;
+        els.kpiStripped.textContent = `夾雜拼音/注音 ${stripped} 處`;
+        els.kpiFit.textContent = `${fitRate.toFixed(1)}%`;
+        els.kpiWdi.textContent = `加權難度 WDI ${wdi.toFixed(2)}`;
+        els.kpiOut.textContent = `${outMulti} / ${outRows.length}`;
+        els.kpiOutRate.textContent = `表外率 ${outRate.toFixed(1)}%`;
+        els.kpiTtr.textContent = ttr.toFixed(3);
+        els.kpiGrammarHit.textContent = `語法候選 ${grammarHits.length} 項`;
+
+        drawBar(lastAudit.buckets);
+        drawCdf(vocabRows, targetLevel);
+        drawScatter(reg);
+        renderTrackTable();
+        els.syncBadge.textContent = '已同步最新講義';
+      }
+
+      function drawBar(buckets) {
+        const svg = document.getElementById('svgBar');
+        const maxV = Math.max(1, ...buckets.map(([, v]) => v));
+        const h = Math.max(220, buckets.length * 16 + 24);
+        svg.setAttribute('viewBox', `0 0 420 ${h}`);
+        svg.innerHTML = buckets.map(([lbl, val], idx) => {
+          const y = 12 + idx * 16;
+          const w = (val / maxV) * 240;
+          const fill = lbl === '表外' ? '#b86f6f' : (lbl.includes('精熟') ? '#1f3a56' : (lbl.includes('進階') ? '#5c7f9c' : '#c39a4b'));
+          return `<text x="4" y="${y + 11}" font-size="10.5" fill="#2a333b">${lbl}</text><rect x="108" y="${y + 2}" width="${w.toFixed(1)}" height="10" rx="2" fill="${fill}"/><text x="${114 + w}" y="${y + 11}" font-size="10" fill="#5c6770">${val}</text>`;
+        }).join('');
+      }
+
+      function drawCdf(vocabRows, targetLevel) {
+        const svg = document.getElementById('svgCdf');
+        const total = Math.max(1, vocabRows.length);
+        let cum = 0;
+        const pts = [1, 2, 3, 4, 5, 6, 7].map((lvl, idx) => {
+          cum += vocabRows.filter(r => !r.out && levelRank(r.entry.level) === lvl).length;
+          return { lvl, x: 44 + idx * 54, y: 185 - ((cum / total) * 100 / 100) * 155 };
+        });
+        const y95 = 185 - 0.95 * 155;
+        const tPt = pts.find(p => p.lvl === targetLevel);
+        svg.innerHTML = `
+          <line x1="44" y1="30" x2="44" y2="185" stroke="#c8bfa8"/>
+          <line x1="44" y1="185" x2="395" y2="185" stroke="#c8bfa8"/>
+          <line x1="44" y1="${y95.toFixed(1)}" x2="395" y2="${y95.toFixed(1)}" stroke="#b86f6f" stroke-dasharray="4 3"/>
+          <polyline fill="none" stroke="#1f3a56" stroke-width="2.2" points="${pts.map(p => `${p.x},${p.y.toFixed(1)}`).join(' ')}"/>
+          ${tPt ? `<line x1="${tPt.x}" y1="30" x2="${tPt.x}" y2="185" stroke="#c39a4b" stroke-dasharray="3 3"/>` : ''}
+          ${pts.map(p => `<circle cx="${p.x}" cy="${p.y.toFixed(1)}" r="3.5" fill="${p.lvl === targetLevel ? '#c39a4b' : '#1f3a56'}"/><text x="${p.x - 10}" y="202" font-size="10" fill="#5c6770">L${p.lvl}</text>`).join('')}
+        `;
+      }
+
+      function drawScatter(reg) {
+        const svg = document.getElementById('svgScatter');
+        const { a, b, r2, pts } = reg;
+        els.regTitle.textContent = `漢字軌：書面字頻 vs. 口語字頻 OLS 回歸（ŷ = ${a.toFixed(2)}x + ${b.toFixed(2)}，R² = ${r2.toFixed(3)}，n = ${pts.length}）`;
+        const x0 = 56, x1 = 755, y0 = 192, y1 = 22;
+        const maxX = Math.max(4.8, ...pts.map(p => p.x));
+        const maxY = Math.max(4.8, ...pts.map(p => p.y));
+        const sx = x => x0 + (x / maxX) * (x1 - x0);
+        const sy = y => y0 - (y / maxY) * (y0 - y1);
+        svg.innerHTML = `
+          <line x1="${x0}" y1="${y1}" x2="${x0}" y2="${y0}" stroke="#c8bfa8"/>
+          <line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" stroke="#c8bfa8"/>
+          <line x1="${sx(0)}" y1="${sy(b).toFixed(1)}" x2="${sx(maxX)}" y2="${sy(a * maxX + b).toFixed(1)}" stroke="#c39a4b" stroke-width="2"/>
+          ${pts.slice(0, 180).map(p => `<circle cx="${sx(p.x).toFixed(1)}" cy="${sy(p.y).toFixed(1)}" r="3" fill="#1f3a56" fill-opacity="0.65"/>`).join('')}
+        `;
+      }
+
+      function renderTrackTable() {
+        if (!lastAudit) return;
+        if (activeTrack === 'vocab') {
+          els.auditThead.innerHTML = '<tr><th>詞語</th><th>等級</th><th>注音 / 拼音</th><th>次數</th></tr>';
+          els.auditTbody.innerHTML = lastAudit.vocabRows.slice(0, 120).map(r => `<tr><td>${escapeHtml(r.text)}</td><td>${r.out ? '<span class="tag-out">表外</span>' : `<span class="tag-in">${escapeHtml(r.entry.level)}</span>`}</td><td>${r.entry ? `${escapeHtml(r.entry.zy)} / ${escapeHtml(r.entry.py)}` : '—'}</td><td>${r.count}</td></tr>`).join('');
+        } else if (activeTrack === 'chars') {
+          els.auditThead.innerHTML = '<tr><th>漢字</th><th>等級</th><th>書面 / 口語</th><th>次數</th></tr>';
+          els.auditTbody.innerHTML = lastAudit.charRows.slice(0, 120).map(r => `<tr><td>${escapeHtml(r.char)}</td><td>${r.entry ? `<span class="tag-in">${escapeHtml(r.entry.band)} ${escapeHtml(r.entry.level)}</span>` : '<span class="tag-out">表外</span>'}</td><td>${r.entry ? `${escapeHtml(r.entry.writtenFreq)} / ${escapeHtml(r.entry.spokenFreq)}` : '—'}</td><td>${r.count}</td></tr>`).join('');
+        } else {
+          els.auditThead.innerHTML = '<tr><th>語法點</th><th>等級</th><th>命中關鍵詞</th><th>例句</th></tr>';
+          els.auditTbody.innerHTML = lastAudit.grammarHits.slice(0, 100).map(g => `<tr><td>${escapeHtml(g.name)}</td><td><span class="tag-in">${escapeHtml(g.band)} ${escapeHtml(g.level)}</span></td><td>${escapeHtml(g.matchedKw.join('、'))}</td><td>${escapeHtml(g.example || '')}</td></tr>`).join('');
         }
       }
 
       // ============================================================
-      // Handout Markdown Cleaning & Safe Structured Renderer
+      // Preserved v8 cleanModelOutput & renderHandoutHtml
       // ============================================================
       function cleanModelOutput(raw) {
         let text = String(raw || '').replace(/\r\n?/g, '\n').trim();
 
-        // 1. Strip accidental markdown code fence wrapper (even if preceded/followed by chatter)
         const fencedBlock = text.match(/```(?:markdown|md)?\s*\n([\s\S]*?)\n```/i);
         if (fencedBlock && /^\s*(?:#{1,4}\s*)?(?:\*\*)?\s*TBCL\b/im.test(fencedBlock[1])) {
           text = fencedBlock[1].trim();
@@ -2136,7 +2203,6 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
           if (outerFence) text = outerFence[1].trim();
         }
 
-        // 2. Drop any preamble chatter before the first TBCL line
         const allLines = text.split('\n');
         const tbclIdx = allLines.findIndex(l => /^\s*(?:#{1,4}\s*)?(?:\*\*)?\s*TBCL\b/i.test(l));
         const workingLines = tbclIdx >= 0 ? allLines.slice(tbclIdx) : allLines;
@@ -2151,7 +2217,7 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
 
         function matchSectionNumber(line) {
           const t = line.trim().replace(/^\*\*|\*\*$/g, '').trim();
-          const m = t.match(/^#{1,5}\s*(?:\*\*)?([1-5１-５])\s*[.、．\s　]*([^（(]*)/);
+          const m = t.match(/^#{1,5}\s*(?:\*\*)?([1-5１-５])\s*[.、．\s ]*([^（(]*)/);
           if (m) {
             const digit = m[1].replace(/[１-５]/g, ch => String(ch.charCodeAt(0) - 0xFF10));
             return Number(digit);
@@ -2164,7 +2230,6 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
           return 0;
         }
 
-        // Split into TBCL header line + sections 1..5
         let tbclLine = '';
         const sections = {};
         let curSec = 0;
@@ -2198,22 +2263,16 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
           }
         }
 
-        // Fallback safely if the output doesn't look like the 5-module handout
-        if (Object.keys(sections).length === 0) {
-          return text;
-        }
+        if (Object.keys(sections).length === 0) return text;
 
         const trimEdgeBlanksAndRules = (lines) => {
-          let start = 0;
-          let end = lines.length;
+          let start = 0, end = lines.length;
           while (start < end && (!lines[start].trim() || /^-{3,}$|^\*{3,}$/.test(lines[start].trim()))) start++;
           while (end > start && (!lines[end - 1].trim() || /^-{3,}$|^\*{3,}$/.test(lines[end - 1].trim()))) end--;
           return lines.slice(start, end);
         };
 
-        // Remove matching **...** wrapper or trailing unmatched ** left by full-line bold
         const cleanBoldEdges = (s) => s.trim().replace(/^\*\*([\s\S]*)\*\*$/, '$1').replace(/^\*\*|\*\*$/g, '').trim();
-
         const normalizeSpeakerPrefix = (line) => {
           const m = line.match(/^(?:[-*•]\s+)?(?:\*\*)?([ＡＢAB])(?:\*\*)?\s*[：:]\s*(.*)$/);
           if (!m) return line;
@@ -2221,18 +2280,11 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
           return `${sp}：${m[2]}`;
         };
 
-        // --- Section 1: 核心課文 (Core Text) ---
         let sec1Out = '';
         if (sections[1]) {
-          const lines1 = trimEdgeBlanksAndRules(sections[1]).map(l => {
-            const t = l.trim();
-            return t ? normalizeSpeakerPrefix(t) : '';
-          });
-          sec1Out = lines1.join('\n').replace(/\n{3,}/g, '\n\n');
+          sec1Out = trimEdgeBlanksAndRules(sections[1]).map(l => l.trim() ? normalizeSpeakerPrefix(l.trim()) : '').join('\n').replace(/\n{3,}/g, '\n\n');
         }
 
-        // --- Section 2: 核心詞彙 (Core Vocabulary) ---
-        // PDF site splits strictly on /[,、\n]/ -> must join with half-width ', '
         let sec2Out = '';
         if (sections[2]) {
           const vocabTokens = [];
@@ -2247,8 +2299,6 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
           sec2Out = vocabTokens.join(', ');
         }
 
-        // --- Section 3: 情境對話 (Situational Dialogue) ---
-        // PDF site splits on '---' and matches /^(主題|主题)：/ with full-width colon
         let sec3Out = '';
         if (sections[3]) {
           const lines3 = [];
@@ -2256,15 +2306,12 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
             const t = l.trim();
             if (!t) return;
             if (/^-{3,}$|^\*{3,}$/.test(t)) {
-              if (lines3.length > 0 && lines3[lines3.length - 1] !== '---') {
-                lines3.push('---');
-              }
+              if (lines3.length > 0 && lines3[lines3.length - 1] !== '---') lines3.push('---');
               return;
             }
             const topicMatch = t.match(/^(?:[-*•]\s+)?(?:\*\*)?主題(?:\*\*)?\s*[：:]\s*(.*)$/);
             if (topicMatch) {
-              const topicText = cleanBoldEdges(topicMatch[1]).replace(/[？?]+$/, '').trim();
-              lines3.push(`主題：${topicText}`);
+              lines3.push(`主題：${cleanBoldEdges(topicMatch[1]).replace(/[？?]+$/, '').trim()}`);
               return;
             }
             lines3.push(normalizeSpeakerPrefix(t));
@@ -2273,134 +2320,87 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
           sec3Out = lines3.join('\n');
         }
 
-        // --- Section 4: 核心語法 (Core Grammar) ---
-        // Strictly matched to tbcl-pdf-review-main/index.html tryLocalParse (L589-606):
-        //   sec4.split('---')
-        //   l.match(/^(語法|语法)：/)
-        //   l.startsWith('* 例句：')
-        //   l.match(/^\* (說明|说明)：/)
         let sec4Out = '';
         if (sections[4]) {
           const blocks = [];
           let curBlock = null;
-
-          const pushBlock = () => {
-            if (curBlock && curBlock.length > 0) blocks.push(curBlock);
-            curBlock = null;
-          };
-
+          const pushBlock = () => { if (curBlock && curBlock.length > 0) blocks.push(curBlock); curBlock = null; };
           sections[4].forEach(l => {
             const t = l.trim();
             if (!t || /^-{3,}$|^\*{3,}$/.test(t)) return;
-
             const gramMatch = t.match(/^(?:#{1,4}\s*)?(?:[-*•]\s*)?(?:[0-9]+[.)、．]\s*)?(?:\*\*)?(語法|语法)(?:\*\*)?\s*[：:]\s*(.*)$/);
             if (gramMatch) {
               pushBlock();
-              let name = cleanBoldEdges(gramMatch[2]).replace(/^`|`$/g, '').trim();
-              name = name.replace(/……|…|．．．/g, '...');
-              name = name.replace(/\s*（([^）]+)）\s*$/, ' ($1)').trim();
+              const name = cleanBoldEdges(gramMatch[2]).replace(/^`|`$/g, '').replace(/……|…|．．．/g, '...').replace(/\s*（([^）]+)）\s*$/, ' ($1)').trim();
               curBlock = [`語法：${name}`];
               return;
             }
-
             const exMatch = t.match(/^(?:[-*•]\s*)?(?:\*\*)?例句\s*[0-9]*(?:\*\*)?\s*[：:]\s*(.*)$/);
             if (exMatch) {
-              let exText = cleanBoldEdges(exMatch[1]);
-              // Strip accidental dialogue speaker prefix so PDF site renders a declarative sentence bullet
-              exText = exText.replace(/^[ＡＢAB甲乙]\s*[：:]\s*/, '').trim();
+              const exText = cleanBoldEdges(exMatch[1]).replace(/^[ＡＢAB甲乙]\s*[：:]\s*/, '').trim();
               if (!curBlock) curBlock = [];
               curBlock.push(`* 例句：${exText}`);
               return;
             }
-
             const descMatch = t.match(/^(?:[-*•]\s*)?(?:\*\*)?(說明|说明)(?:\*\*)?\s*[：:]\s*(.*)$/);
             if (descMatch) {
               if (!curBlock) curBlock = [];
               curBlock.push(`* 說明：${cleanBoldEdges(descMatch[2])}`);
               return;
             }
-
             if (!curBlock) curBlock = [];
             curBlock.push(t);
           });
           pushBlock();
-
-          if (blocks.length > 0) {
-            sec4Out = blocks.map(b => b.join('\n')).join('\n---\n\n') + '\n---';
-          }
+          if (blocks.length > 0) sec4Out = blocks.map(b => b.join('\n')).join('\n---\n\n') + '\n---';
         }
 
-        // --- Section 5: 語法診斷室 (Grammar Diagnostics) ---
-        // Strictly matched to tbcl-pdf-review-main/index.html tryLocalParse (L607-623):
-        //   l.match(/^【辨析主[題题]】：/)
-        //   l.includes('（x）') || l.includes('(x)')   [case-sensitive lowercase!]
-        //   l.includes('（o）') || l.includes('(o)')   [case-sensitive lowercase!]
-        //   l.match(/^\* 情境[說说]明：/)
         let sec5Out = '';
         if (sections[5]) {
           const blocks = [];
           let curBlock = null;
-
-          const pushBlock = () => {
-            if (curBlock && curBlock.length > 0) blocks.push(curBlock);
-            curBlock = null;
-          };
-
+          const pushBlock = () => { if (curBlock && curBlock.length > 0) blocks.push(curBlock); curBlock = null; };
           trimEdgeBlanksAndRules(sections[5]).forEach(l => {
             const t = l.trim();
             if (!t || /^-{3,}$|^\*{3,}$/.test(t)) return;
-
             const themeMatch = t.match(/^(?:#{1,4}\s*)?(?:[-*•]\s*)?(?:[0-9]+[.)、．]\s*)?(?:\*\*)?【辨析主[題题]】(?:\*\*)?\s*[：:]\s*(.*)$/);
             if (themeMatch) {
               pushBlock();
-              const theme = cleanBoldEdges(themeMatch[1])
-                .replace(/\s*(?:vs\.?|VS\.?|Vs\.?)\s*/g, ' vs ')
-                .trim();
-              curBlock = [`【辨析主題】：${theme}`];
+              curBlock = [`【辨析主題】：${cleanBoldEdges(themeMatch[1]).replace(/\s*(?:vs\.?|VS\.?|Vs\.?)\s*/g, ' vs ').trim()}`];
               return;
             }
-
             const noteMatch = t.match(/^(?:[-*•]\s*)?(?:\*\*)?情境[說说]明(?:\*\*)?\s*[：:]\s*(.*)$/);
             if (noteMatch) {
               if (!curBlock) curBlock = [];
               curBlock.push(`* 情境說明：${cleanBoldEdges(noteMatch[1])}`);
               return;
             }
-
             const wrongMatch = t.match(/^(?:[-*•]\s*)?([\s\S]*?)\s*[（(]\s*[xX×✗✘]\s*[）)]\s*$/);
             if (wrongMatch) {
               if (!curBlock) curBlock = [];
               curBlock.push(`${wrongMatch[1].trim()}（x）`);
               return;
             }
-
             const rightMatch = t.match(/^(?:[-*•]\s*)?([\s\S]*?)\s*[（(]\s*[oO○✓✔]\s*[）)]\s*$/);
             if (rightMatch) {
               if (!curBlock) curBlock = [];
               curBlock.push(`${rightMatch[1].trim()}（o）`);
               return;
             }
-
             if (!curBlock) curBlock = [];
             curBlock.push(t);
           });
           pushBlock();
-
-          if (blocks.length > 0) {
-            sec5Out = blocks.map(b => b.join('\n')).join('\n\n');
-          }
+          if (blocks.length > 0) sec5Out = blocks.map(b => b.join('\n')).join('\n\n');
         }
 
-        // Assemble exact output layout
         const parts = [];
         if (tbclLine) parts.push(tbclLine);
         [1, 2, 3, 4, 5].forEach(num => {
           if (!sections[num]) return;
           const bodyMap = { 1: sec1Out, 2: sec2Out, 3: sec3Out, 4: sec4Out, 5: sec5Out };
-          const body = bodyMap[num];
-          parts.push(body ? `${CANONICAL_HEADINGS[num]}\n${body}` : CANONICAL_HEADINGS[num]);
+          parts.push(bodyMap[num] ? `${CANONICAL_HEADINGS[num]}\n${bodyMap[num]}` : CANONICAL_HEADINGS[num]);
         });
-
         return parts.join('\n\n');
       }
 
@@ -2413,13 +2413,7 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
           { label: '4. 核心語法', ok: /###\s*4\.\s*核心語法/.test(md) },
           { label: '5. 語法診斷室', ok: /###\s*5\.\s*語法診斷室/.test(md) }
         ];
-        els.moduleCheckbar.innerHTML = '';
-        checks.forEach(c => {
-          const pill = document.createElement('span');
-          pill.className = 'check-pill' + (c.ok ? ' ok' : '');
-          pill.textContent = (c.ok ? '✓ ' : '○ ') + c.label;
-          els.moduleCheckbar.appendChild(pill);
-        });
+        els.moduleCheckbar.innerHTML = checks.map(c => `<span class="check-pill ${c.ok ? 'ok' : ''}">${c.ok ? '✓ ' : '○ '}${c.label}</span>`).join('');
         els.moduleCheckbar.classList.remove('hidden');
       }
 
@@ -2433,106 +2427,43 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
       }
 
       function renderSectionBody(lines, secType) {
-        let html = '';
-        let inList = false;
-
-        const closeList = () => {
-          if (inList) {
-            html += '</ul>';
-            inList = false;
-          }
-        };
+        let html = '', inList = false;
+        const closeList = () => { if (inList) { html += '</ul>'; inList = false; } };
 
         if (secType === 'sec-vocab') {
-          const joined = lines.map(l => l.trim()).filter(Boolean).join(', ');
-          const tokens = joined
-            .split(/[,，、]/)
-            .map(t => t.replace(/^[-*]\s*/, '').trim())
-            .filter(Boolean);
+          const tokens = lines.map(l => l.trim()).filter(Boolean).join(', ').split(/[,，、]/).map(t => t.replace(/^[-*]\s*/, '').trim()).filter(Boolean);
           if (tokens.length > 0) {
-            html += '<div class="vocab-chips">';
-            tokens.forEach(tok => {
-              html += `<span class="vocab-chip">${escapeHtml(tok)}</span>`;
-            });
-            html += '</div>';
-            return html;
+            return '<div class="vocab-chips">' + tokens.map(tok => `<span class="vocab-chip">${escapeHtml(tok)}</span>`).join('') + '</div>';
           }
         }
 
-        for (let i = 0; i < lines.length; i++) {
-          const rawLine = lines[i];
+        for (const rawLine of lines) {
           const trimmed = rawLine.trim();
-
-          if (!trimmed) {
-            closeList();
-            continue;
-          }
-
-          if (/^-{3,}$/.test(trimmed)) {
-            closeList();
-            html += '<hr class="handout-hr" />';
-            continue;
-          }
-
-          // Bullet list items
+          if (!trimmed) { closeList(); continue; }
+          if (/^-{3,}$/.test(trimmed)) { closeList(); html += '<hr class="handout-hr" />'; continue; }
           if (/^[-*•]\s+/.test(trimmed)) {
-            const content = trimmed.replace(/^[-*•]\s+/, '');
-            if (!inList) {
-              html += '<ul class="handout-list">';
-              inList = true;
-            }
-            html += `<li>${safeInlineFormat(content)}</li>`;
+            if (!inList) { html += '<ul class="handout-list">'; inList = true; }
+            html += `<li>${safeInlineFormat(trimmed.replace(/^[-*•]\s+/, ''))}</li>`;
             continue;
           }
-
           closeList();
-
-          // Dialogue specifics
           if (secType === 'sec-dialogue') {
-            if (/^主題[：:]/.test(trimmed)) {
-              html += `<div class="dialogue-topic">${safeInlineFormat(trimmed)}</div>`;
-              continue;
-            }
+            if (/^主題[：:]/.test(trimmed)) { html += `<div class="dialogue-topic">${safeInlineFormat(trimmed)}</div>`; continue; }
             const turnMatch = trimmed.match(/^([ＡＢAB甲乙12][0-9]?)[：:]\s*(.*)$/);
             if (turnMatch) {
-              const speaker = turnMatch[1];
-              const speech = turnMatch[2];
-              const isA = /^[ＡA甲]/.test(speaker);
-              html += `<div class="dialogue-turn ${isA ? 'turn-a' : 'turn-b'}">
-                <span class="speaker-badge">${escapeHtml(speaker)}</span>
-                <div>${safeInlineFormat(speech)}</div>
-              </div>`;
+              const isA = /^[ＡA甲]/.test(turnMatch[1]);
+              html += `<div class="dialogue-turn ${isA ? 'turn-a' : 'turn-b'}"><span class="speaker-badge">${escapeHtml(turnMatch[1])}</span><div>${safeInlineFormat(turnMatch[2])}</div></div>`;
               continue;
             }
           }
-
-          // Grammar specifics
-          if (secType === 'sec-grammar') {
-            if (/^語法[：:]/.test(trimmed)) {
-              html += `<div class="grammar-head">${safeInlineFormat(trimmed)}</div>`;
-              continue;
-            }
-          }
-
-          // Diagnostics specifics
+          if (secType === 'sec-grammar' && /^語法[：:]/.test(trimmed)) { html += `<div class="grammar-head">${safeInlineFormat(trimmed)}</div>`; continue; }
           if (secType === 'sec-diag') {
-            if (/^【辨析主題】/.test(trimmed)) {
-              html += `<div class="diag-head">${safeInlineFormat(trimmed)}</div>`;
-              continue;
-            }
-            if (/[（(]\s*[xX×✗✘]\s*[）)]/.test(trimmed)) {
-              html += `<div class="diag-wrong">${safeInlineFormat(trimmed)}</div>`;
-              continue;
-            }
-            if (/[（(]\s*[oO○✓✔]\s*[）)]/.test(trimmed)) {
-              html += `<div class="diag-right">${safeInlineFormat(trimmed)}</div>`;
-              continue;
-            }
+            if (/^【辨析主題】/.test(trimmed)) { html += `<div class="diag-head">${safeInlineFormat(trimmed)}</div>`; continue; }
+            if (/[（(]\s*[xX×✗✘]\s*[）)]/.test(trimmed)) { html += `<div class="diag-wrong">${safeInlineFormat(trimmed)}</div>`; continue; }
+            if (/[（(]\s*[oO○✓✔]\s*[）)]/.test(trimmed)) { html += `<div class="diag-right">${safeInlineFormat(trimmed)}</div>`; continue; }
           }
-
           html += `<p>${safeInlineFormat(trimmed)}</p>`;
         }
-
         closeList();
         return html;
       }
@@ -2542,64 +2473,26 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
         let tbclHeader = '';
         const sections = [];
         let currentSection = null;
-        const preamble = [];
-
-        for (let i = 0; i < lines.length; i++) {
-          const line = lines[i];
+        for (const line of lines) {
           const trimmed = line.trim();
-
           const h3Match = trimmed.match(/^#{2,3}\s+(.+)$/);
           if (h3Match) {
             if (currentSection) sections.push(currentSection);
             currentSection = { title: h3Match[1].trim(), lines: [] };
             continue;
           }
-
-          if (!currentSection) {
-            if (!tbclHeader && /^TBCL/i.test(trimmed)) {
-              tbclHeader = trimmed;
-            } else if (trimmed) {
-              preamble.push(trimmed);
-            }
-          } else {
-            currentSection.lines.push(line);
-          }
+          if (!currentSection && !tbclHeader && /^TBCL/i.test(trimmed)) tbclHeader = trimmed;
+          else if (currentSection) currentSection.lines.push(line);
         }
         if (currentSection) sections.push(currentSection);
 
-        let html = '';
-        if (tbclHeader) {
-          html += `<div class="tbcl-banner">
-            <div>
-              <span class="tbcl-label">臺灣華語文能力基準分級</span>
-              <div class="tbcl-value">${escapeHtml(tbclHeader)}</div>
-            </div>
-            <span style="font-size:0.78em;color:#f3dcab;border:1px solid rgba(243,220,171,0.5);padding:3px 10px;border-radius:999px;">華語學起來｜轉化筆記與教材生成</span>
-          </div>`;
-        }
-
-        if (preamble.length > 0) {
-          html += '<div class="handout-section"><div class="handout-section-body">';
-          preamble.forEach(p => { html += `<p>${safeInlineFormat(p)}</p>`; });
-          html += '</div></div>';
-        }
-
-        if (sections.length === 0 && !tbclHeader) {
-          html += '<div class="handout-section"><div class="handout-section-body">';
-          lines.forEach(l => {
-            if (l.trim()) html += `<p>${safeInlineFormat(l.trim())}</p>`;
-          });
-          html += '</div></div>';
-        } else {
-          sections.forEach(sec => {
-            const secType = classifySection(sec.title);
-            html += `<section class="handout-section ${secType}">
-              <h3 class="handout-section-title">${escapeHtml(sec.title)}</h3>
-              <div class="handout-section-body">${renderSectionBody(sec.lines, secType)}</div>
-            </section>`;
-          });
-        }
-
+        let html = tbclHeader
+          ? `<div class="tbcl-banner"><div><span class="tbcl-label">臺灣華語文能力基準分級</span><div class="tbcl-value">${escapeHtml(tbclHeader)}</div></div><span style="font-size:0.78em;color:#f3dcab;border:1px solid rgba(243,220,171,0.5);padding:3px 10px;border-radius:999px;">華語學起來｜轉化筆記與教材生成</span></div>`
+          : '';
+        sections.forEach(sec => {
+          const secType = classifySection(sec.title);
+          html += `<section class="handout-section ${secType}"><h3 class="handout-section-title">${escapeHtml(sec.title)}</h3><div class="handout-section-body">${renderSectionBody(sec.lines, secType)}</div></section>`;
+        });
         return html;
       }
 
@@ -2610,10 +2503,8 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
         const showContent = state === 'content';
         els.previewContainer.style.display = showContent && activeTab === 'preview' ? 'block' : 'none';
         els.rawContainer.style.display = showContent && activeTab === 'raw' ? 'block' : 'none';
-
         els.btnCopyMd.disabled = !showContent;
-        els.btnDownloadMd.disabled = !showContent;
-        els.btnPrintPdf.disabled = !showContent;
+        els.btnSendPdf.disabled = !showContent;
       }
 
       function displayOutput(md) {
@@ -2622,7 +2513,6 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
         els.rawContainer.value = md;
         computeModuleChecklist(md);
         setOutputViewState('content');
-
         const chars = md.replace(/\s+/g, '').length;
         const lines = md.split('\n').filter(l => l.trim()).length;
         els.outputStats.textContent = `講義字數：約 ${chars.toLocaleString('zh-TW')} 字（${lines} 行）`;
@@ -2635,9 +2525,6 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
         setOutputViewState('error');
       }
 
-      // ============================================================
-      // Generate Handout via Gemini API
-      // ============================================================
       async function generateHandout() {
         const key = getApiKey();
         if (!key) {
@@ -2647,33 +2534,18 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
           els.apiKeyInput.focus();
           return;
         }
-
         const rawNotes = els.notesInput.value.trim();
-        if (!rawNotes) {
-          showToast('請先貼上課堂筆記或文章素材', true);
-          els.notesInput.focus();
-          return;
-        }
-
+        if (!rawNotes) { showToast('請先貼上課堂筆記或文章素材', true); els.notesInput.focus(); return; }
         const model = getSelectedModel();
-        if (!model) {
-          setApiPanelExpanded(true);
-          showToast('請選擇或輸入有效的 Gemini 模型名稱', true);
-          return;
-        }
+        if (!model) { setApiPanelExpanded(true); showToast('請選擇或輸入有效的 Gemini 模型名稱', true); return; }
 
-        // Compose user prompt cleanly following Skill trigger rule
         const emphasisRaw = els.emphasisInput.value.trim();
-        let userContent = rawNotes;
-        if (emphasisRaw) {
-          const cleanEmphasis = emphasisRaw.replace(/^強調[＋+][（(]?/, '').replace(/[）)]$/, '').trim();
-          userContent = `強調＋(${cleanEmphasis})\n\n${rawNotes}`;
-        }
+        const userContent = emphasisRaw
+          ? `強調＋(${emphasisRaw.replace(/^強調[＋+][（(]?/, '').replace(/[）)]$/, '').trim()})\n\n${rawNotes}`
+          : rawNotes;
 
-        // UI Loading
         if (currentAbortController) currentAbortController.abort();
         currentAbortController = new AbortController();
-
         els.btnGenerate.disabled = true;
         els.btnGenerate.textContent = '生成中...';
         els.btnCancel.style.display = 'inline-flex';
@@ -2684,102 +2556,42 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
         els.genTimer.textContent = '已耗時 0 秒';
         clearInterval(timerInterval);
         timerInterval = setInterval(() => {
-          const sec = Math.floor((Date.now() - startTs) / 1000);
-          els.genTimer.textContent = `已耗時 ${sec} 秒`;
+          els.genTimer.textContent = `已耗時 ${Math.floor((Date.now() - startTs) / 1000)} 秒`;
         }, 1000);
 
         try {
-          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
-          const payload = {
-            systemInstruction: {
-              parts: [{ text: SYSTEM_INSTRUCTION }]
-            },
-            contents: [
-              {
-                role: 'user',
-                parts: [{ text: userContent }]
-              }
-            ],
-            generationConfig: {
-              temperature: 0.2
-            }
-          };
-
-          const response = await fetch(endpoint, {
+          const res = await fetch(`[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+              contents: [{ role: 'user', parts: [{ text: userContent }] }],
+              generationConfig: { temperature: 0.2 }
+            }),
             signal: currentAbortController.signal
           });
-
-          const data = await response.json().catch(() => ({}));
-
-          if (!response.ok) {
-            const code = response.status;
-            const msg = data?.error?.message || `HTTP ${code}`;
-            let tip = '請稍後再試或檢查網路連線。';
-            if (code === 400 && /API key/i.test(msg)) {
-              tip = '你的 API Key 格式可能不正確，請重新複製完整金鑰（以 AIza 開頭）。';
-            } else if (code === 401 || code === 403) {
-              tip = 'API Key 無效或權限不足，請至 Google AI Studio 確認金鑰狀態。';
-            } else if (code === 404 || /no longer available/i.test(msg)) {
-              const suggestMatches = (msg.match(/models\/([\w.-]+)/g) || [])
-                .map(s => s.replace(/^models\//, ''))
-                .filter(m => m !== model);
-              const suggested = suggestMatches[0] || '';
-              tip = suggested
-                ? `目前模型「${model}」已停用或未開放新帳號使用，請在上方「Gemini 模型」下拉選單切換為「${suggested}」後再試一次。`
-                : `找不到模型「${model}」或該模型已未開放使用，請在上方「Gemini 模型」下拉選單切換為其他較新的可用模型後再試一次。`;
-            } else if (code === 429) {
-              tip = '目前免費額度或呼叫頻率暫時達上限，請稍候 1 分鐘再試。';
-            } else if (code >= 500) {
-              tip = 'Google Gemini 伺服器暫時忙碌中，請稍候重試。';
-            }
-            const error = new Error(msg);
-            error.userTip = tip;
-            throw error;
-          }
-
-          const candidate = data?.candidates?.[0];
-          const textParts = candidate?.content?.parts
-            ?.map(p => p.text || '')
-            .join('')
-            .trim();
-
-          if (!textParts) {
-            const blockReason = data?.promptFeedback?.blockReason || candidate?.finishReason || '未回傳文字內容';
-            const error = new Error(`模型未產出文字（原因：${blockReason}）`);
-            error.userTip = '建議確認輸入內容是否完整，或切換其他模型後再試一次。';
-            throw error;
-          }
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
+          const textParts = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
+          if (!textParts) throw new Error('模型未產出文字內容');
 
           const cleaned = cleanModelOutput(textParts);
           displayOutput(cleaned);
           saveHistoryItem(rawNotes, emphasisRaw, cleaned, model);
-
-          // Persist current valid key & model
+          runLocalAudit(rawNotes, cleaned);
           localStorage.setItem(STORAGE_KEYS.apiKey, key);
           localStorage.setItem(STORAGE_KEYS.model, model);
           updateApiStatus('ready', '金鑰已就緒');
-
-          const totalSec = ((Date.now() - startTs) / 1000).toFixed(1);
-          els.genTimer.textContent = `完成（${totalSec} 秒）`;
-          showToast('TBCL 教學講義生成完成！');
+          els.genTimer.textContent = `完成（${((Date.now() - startTs) / 1000).toFixed(1)} 秒）`;
+          showToast('TBCL 教學講義生成完成，已自動完成本地三軌查核');
         } catch (err) {
           if (err.name === 'AbortError') {
             els.genTimer.textContent = '已取消生成';
-            if (currentMarkdown) {
-              setOutputViewState('content');
-            } else {
-              setOutputViewState('empty');
-            }
+            setOutputViewState(currentMarkdown ? 'content' : 'empty');
             showToast('已停止本次生成');
           } else {
             els.genTimer.textContent = '';
-            showTeaError(
-              err.userTip || '暫時無法連線至 Gemini API，請稍作休息後再試。',
-              `錯誤訊息：${err.message || String(err)}`
-            );
+            showTeaError('請檢查金鑰、模型或網路連線後再試一次。', `錯誤訊息：${err.message || String(err)}`);
             showToast('生成時遇到錯誤，請查看右側提示', true);
           }
         } finally {
@@ -2791,275 +2603,151 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
         }
       }
 
-      // ============================================================
-      // File Import Helper
-      // ============================================================
-      function handleFileImport(file) {
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const text = String(e.target?.result || '');
-          els.notesInput.value = text;
-          updateCharCount();
-          showToast(`已匯入「${file.name}」`);
-        };
-        reader.onerror = () => {
-          showToast('讀取檔案失敗，請確認檔案為文字格式', true);
-        };
-        reader.readAsText(file, 'UTF-8');
-      }
-
-      // ============================================================
-      // Event Bindings
-      // ============================================================
+      // Events
       els.apiSummaryToggle.addEventListener('click', () => setApiPanelExpanded(!apiPanelExpanded));
-      els.apiSummaryToggle.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          setApiPanelExpanded(!apiPanelExpanded);
-        }
-      });
-
       els.btnToggleKeyVisibility.addEventListener('click', () => {
         const isPwd = els.apiKeyInput.type === 'password';
         els.apiKeyInput.type = isPwd ? 'text' : 'password';
         els.btnToggleKeyVisibility.textContent = isPwd ? '隱藏' : '顯示';
       });
-
       els.modelSelect.addEventListener('change', () => {
         const isCustom = els.modelSelect.value === '__custom__';
         els.customModelWrap.classList.toggle('show', isCustom);
-        if (!isCustom) {
-          localStorage.setItem(STORAGE_KEYS.model, els.modelSelect.value);
-          if (localStorage.getItem(STORAGE_KEYS.apiKey)) {
-            updateApiStatus('ready', '金鑰已就緒');
-          }
-        }
+        if (!isCustom) localStorage.setItem(STORAGE_KEYS.model, els.modelSelect.value);
       });
-
-      els.customModelInput.addEventListener('change', () => {
-        const v = els.customModelInput.value.trim();
-        if (v) localStorage.setItem(STORAGE_KEYS.model, v);
-      });
-
       els.btnSaveKey.addEventListener('click', () => {
         const key = els.apiKeyInput.value.trim();
-        if (!key) {
-          showToast('請先輸入你的 Gemini API Key', true);
-          els.apiKeyInput.focus();
-          return;
-        }
+        if (!key) return showToast('請先輸入你的 Gemini API Key', true);
         localStorage.setItem(STORAGE_KEYS.apiKey, key);
         const m = getSelectedModel();
         if (m) localStorage.setItem(STORAGE_KEYS.model, m);
         updateApiStatus('ready', '金鑰已儲存於本機');
         showToast('金鑰已安全儲存於本機瀏覽器');
       });
-
-      els.btnVerifyKey.addEventListener('click', verifyAndLoadModels);
-
       els.btnClearKey.addEventListener('click', () => {
         localStorage.removeItem(STORAGE_KEYS.apiKey);
         els.apiKeyInput.value = '';
         updateApiStatus('empty', '尚未設定金鑰');
         showToast('已從本機瀏覽器清除金鑰');
       });
-
-      els.btnOpenKeyHelp.addEventListener('click', (e) => {
-        e.stopPropagation();
-        openModal('modalKeyHelp');
-      });
-      els.btnFooterHelp.addEventListener('click', () => openModal('modalKeyHelp'));
-      els.btnOpenGuide.addEventListener('click', () => openModal('modalGuide'));
-      els.btnOpenHistory.addEventListener('click', () => {
-        renderHistoryModal();
-        openModal('modalHistory');
-      });
-
-      els.btnClearHistory.addEventListener('click', () => {
-        if (loadHistory().length === 0) return;
-        localStorage.removeItem(STORAGE_KEYS.history);
-        renderHistoryBadge();
-        renderHistoryModal();
-        showToast('已清除所有歷史紀錄');
-      });
-
-      els.notesInput.addEventListener('input', updateCharCount);
-      els.notesInput.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-          e.preventDefault();
-          generateHandout();
+      els.btnVerifyKey.addEventListener('click', async () => {
+        const key = (els.apiKeyInput.value || '').trim();
+        if (!key) return showToast('請先輸入你的 Gemini API Key', true);
+        els.btnVerifyKey.disabled = true;
+        els.btnVerifyKey.textContent = '驗證中...';
+        try {
+          const res = await fetch(`[https://generativelanguage.googleapis.com/v1beta/models?key=$](https://generativelanguage.googleapis.com/v1beta/models?key=$){encodeURIComponent(key)}&pageSize=100`);
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
+          const usable = (data.models || [])
+            .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+            .map(m => String(m.name || '').replace(/^models\//, ''))
+            .filter(n => n.startsWith('gemini-'));
+          localStorage.setItem(STORAGE_KEYS.apiKey, key);
+          localStorage.setItem(STORAGE_KEYS.modelsCache, JSON.stringify(usable));
+          const preferred = usable.includes('gemini-3.5-flash-lite') ? 'gemini-3.5-flash-lite' : usable[0];
+          populateModelSelect(usable, preferred);
+          localStorage.setItem(STORAGE_KEYS.model, getSelectedModel());
+          updateApiStatus('ready', `金鑰有效（共載入 ${usable.length} 個模型）`);
+          showToast(`驗證成功！已載入 ${usable.length} 個可用模型`);
+        } catch (err) {
+          updateApiStatus('error', '金鑰驗證失敗');
+          showToast('驗證失敗：' + (err.message || '請確認金鑰與網路狀態'), true);
+        } finally {
+          els.btnVerifyKey.disabled = false;
+          els.btnVerifyKey.textContent = '驗證並載入模型';
         }
       });
 
+      els.btnOpenKeyHelp.addEventListener('click', e => { e.stopPropagation(); openModal('modalKeyHelp'); });
+      els.btnFooterHelp.addEventListener('click', () => openModal('modalKeyHelp'));
+      els.btnOpenGuide.addEventListener('click', () => openModal('modalGuide'));
+      els.btnOpenHistory.addEventListener('click', () => { renderHistoryModal(); openModal('modalHistory'); });
+      els.btnClearHistory.addEventListener('click', () => { localStorage.removeItem(STORAGE_KEYS.history); renderHistoryBadge(); renderHistoryModal(); });
+
+      els.notesInput.addEventListener('input', updateCharCount);
+      els.notesInput.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); generateHandout(); } });
       els.btnLoadSample.addEventListener('click', () => {
         els.notesInput.value = SAMPLE_NOTE;
         els.emphasisInput.value = '好幾＋量詞＋名詞、隨時都';
         updateCharCount();
         showToast('已載入範例課堂筆記，點擊「生成」即可體驗！');
       });
+      els.btnClearInput.addEventListener('click', () => { els.notesInput.value = ''; els.emphasisInput.value = ''; updateCharCount(); });
 
-      els.btnClearInput.addEventListener('click', () => {
-        els.notesInput.value = '';
-        els.emphasisInput.value = '';
-        updateCharCount();
-        els.notesInput.focus();
-      });
-
-      // Drag & drop import
-      els.fileInput.addEventListener('change', (e) => {
+      els.fileInput.addEventListener('change', e => {
         const f = e.target.files?.[0];
-        if (f) handleFileImport(f);
-        els.fileInput.value = '';
-      });
-      ['dragenter', 'dragover'].forEach(evt => {
-        els.dropZone.addEventListener(evt, (e) => {
-          e.preventDefault();
-          els.dropZone.classList.add('dragover');
-        });
-      });
-      ['dragleave', 'drop'].forEach(evt => {
-        els.dropZone.addEventListener(evt, (e) => {
-          e.preventDefault();
-          els.dropZone.classList.remove('dragover');
-        });
-      });
-      els.dropZone.addEventListener('drop', (e) => {
-        const f = e.dataTransfer?.files?.[0];
-        if (f) handleFileImport(f);
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = ev => { els.notesInput.value = String(ev.target?.result || ''); updateCharCount(); showToast(`已匯入「${f.name}」`); };
+        r.readAsText(f, 'UTF-8');
       });
 
-      // Generate & Cancel
-      els.btnGenerate.addEventListener('click', generateHandout);
-      els.btnCancel.addEventListener('click', () => {
-        if (currentAbortController) currentAbortController.abort();
+      els.subtabLecture.addEventListener('click', () => {
+        activeSubtab = 'lecture';
+        els.subtabLecture.classList.add('active');
+        els.subtabAudit.classList.remove('active');
+        els.subpanelLecture.style.display = 'block';
+        els.subpanelAudit.style.display = 'none';
       });
-      els.btnRetry.addEventListener('click', generateHandout);
-      els.btnFocusKey.addEventListener('click', () => {
-        setApiPanelExpanded(true);
-        els.apiKeyInput.focus();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-
-      // Tabs
-      els.tabPreview.addEventListener('click', () => {
-        activeTab = 'preview';
-        els.tabPreview.classList.add('active');
-        els.tabRaw.classList.remove('active');
-        els.tabPreview.setAttribute('aria-selected', 'true');
-        els.tabRaw.setAttribute('aria-selected', 'false');
-        if (currentMarkdown) setOutputViewState('content');
+      els.subtabAudit.addEventListener('click', () => {
+        activeSubtab = 'audit';
+        els.subtabAudit.classList.add('active');
+        els.subtabLecture.classList.remove('active');
+        els.subpanelLecture.style.display = 'none';
+        els.subpanelAudit.style.display = 'block';
+        if (currentMarkdown && !lastAudit) runLocalAudit(els.notesInput.value, currentMarkdown);
       });
 
-      els.tabRaw.addEventListener('click', () => {
-        activeTab = 'raw';
-        els.tabRaw.classList.add('active');
-        els.tabPreview.classList.remove('active');
-        els.tabRaw.setAttribute('aria-selected', 'true');
-        els.tabPreview.setAttribute('aria-selected', 'false');
-        if (currentMarkdown) setOutputViewState('content');
-      });
-
-      // Font size controls
+      els.tabPreview.addEventListener('click', () => { activeTab = 'preview'; els.tabPreview.classList.add('active'); els.tabRaw.classList.remove('active'); if (currentMarkdown) setOutputViewState('content'); });
+      els.tabRaw.addEventListener('click', () => { activeTab = 'raw'; els.tabRaw.classList.add('active'); els.tabPreview.classList.remove('active'); if (currentMarkdown) setOutputViewState('content'); });
       els.btnFontDec.addEventListener('click', () => updateFontSize(fontSize - 2));
       els.btnFontInc.addEventListener('click', () => updateFontSize(fontSize + 2));
 
-      // Export Actions
+      document.querySelectorAll('[data-track]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-track]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeTrack = btn.dataset.track;
+          renderTrackTable();
+        });
+      });
+
       els.btnCopyMd.addEventListener('click', async () => {
         if (!currentMarkdown) return;
-        try {
-          await navigator.clipboard.writeText(currentMarkdown);
-          showToast('已複製純淨 Markdown 講義！');
-        } catch {
-          els.rawContainer.style.display = 'block';
-          els.rawContainer.select();
-          document.execCommand('copy');
-          if (activeTab === 'preview') els.rawContainer.style.display = 'none';
-          showToast('已複製純淨 Markdown 講義！');
-        }
+        try { await navigator.clipboard.writeText(currentMarkdown); showToast('已複製純淨 Markdown 講義！'); }
+        catch { els.rawContainer.style.display = 'block'; els.rawContainer.select(); document.execCommand('copy'); if (activeTab === 'preview') els.rawContainer.style.display = 'none'; showToast('已複製純淨 Markdown 講義！'); }
       });
 
-      els.btnDownloadMd.addEventListener('click', () => {
+      els.btnSendPdf.addEventListener('click', () => {
         if (!currentMarkdown) return;
-        const now = new Date();
-        const pad = n => String(n).padStart(2, '0');
-        const dateStr = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}`;
-        const blob = new Blob([currentMarkdown], { type: 'text/markdown;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `IMI_TBCL_講義_${dateStr}.md`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        showToast('已下載 .md 講義檔案');
+        const sixModulesOnly = extractSixModulesMarkdown(currentMarkdown);
+        const payload = { source: 'imi-tbcl-studio', exportedAt: new Date().toISOString(), markdown: sixModulesOnly };
+        try { localStorage.setItem(PDF_PAYLOAD_KEY, JSON.stringify(payload)); } catch {}
+        const win = window.open(PDF_STUDIO_URL, '_blank');
+        if (win) { try { win.name = JSON.stringify(payload); } catch {} }
+        showToast('已將六大模組純淨內容送往 PDF 編輯');
       });
 
-      els.btnPrintPdf.addEventListener('click', () => {
-        if (!currentMarkdown) return;
-        if (activeTab !== 'preview') {
-          activeTab = 'preview';
-          els.tabPreview.classList.add('active');
-          els.tabRaw.classList.remove('active');
-          setOutputViewState('content');
-        }
-        window.print();
-      });
+      els.btnGenerate.addEventListener('click', generateHandout);
+      els.btnCancel.addEventListener('click', () => currentAbortController?.abort());
+      els.btnRetry.addEventListener('click', generateHandout);
+      els.btnFocusKey.addEventListener('click', () => { setApiPanelExpanded(true); els.apiKeyInput.focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
-      // ============================================================
-      // Initialization
-      // ============================================================
-      function init() {
-        // Restore font size
-        const savedFont = parseInt(localStorage.getItem(STORAGE_KEYS.fontSize) || '16', 10);
-        if (!Number.isNaN(savedFont)) updateFontSize(savedFont);
-
-        // Restore cached models list if any
-        let savedModel = localStorage.getItem(STORAGE_KEYS.model) || 'gemini-3.5-flash-lite';
-        const migratedOldDefault = (savedModel === 'gemini-2.5-flash' || savedModel === 'gemini-2.0-flash');
-        if (migratedOldDefault) {
-          savedModel = 'gemini-3.5-flash-lite';
-        }
-        try {
-          const cachedModels = JSON.parse(localStorage.getItem(STORAGE_KEYS.modelsCache) || '[]');
-          if (Array.isArray(cachedModels) && cachedModels.length > 0) {
-            populateModelSelect(cachedModels, savedModel);
-          } else {
-            const exists = Array.from(els.modelSelect.options).some(o => o.value === savedModel);
-            if (exists) {
-              els.modelSelect.value = savedModel;
-            } else {
-              els.modelSelect.value = '__custom__';
-              els.customModelWrap.classList.add('show');
-              els.customModelInput.value = savedModel;
-            }
-          }
-        } catch {
-          // ignore cache parse errors
-        }
-
-        if (migratedOldDefault) {
-          const nextModel = getSelectedModel();
-          if (nextModel) localStorage.setItem(STORAGE_KEYS.model, nextModel);
-        }
-
-        // Restore API key
-        const savedKey = localStorage.getItem(STORAGE_KEYS.apiKey) || '';
-        if (savedKey) {
-          els.apiKeyInput.value = savedKey;
-          updateApiStatus('ready', '金鑰已就緒（本機儲存）');
-          setApiPanelExpanded(false);
-        } else {
-          updateApiStatus('empty', '尚未設定金鑰');
-          setApiPanelExpanded(true);
-        }
-
-        renderHistoryBadge();
-        updateCharCount();
-      }
-
-      init();
+      // Init
+      const savedFont = parseInt(localStorage.getItem(STORAGE_KEYS.fontSize) || '16', 10);
+      if (!Number.isNaN(savedFont)) updateFontSize(savedFont);
+      let savedModel = localStorage.getItem(STORAGE_KEYS.model) || 'gemini-3.5-flash-lite';
+      if (savedModel === 'gemini-2.5-flash' || savedModel === 'gemini-2.0-flash') savedModel = 'gemini-3.5-flash-lite';
+      try {
+        const cachedModels = JSON.parse(localStorage.getItem(STORAGE_KEYS.modelsCache) || '[]');
+        if (Array.isArray(cachedModels) && cachedModels.length > 0) populateModelSelect(cachedModels, savedModel);
+      } catch {}
+      const savedKey = localStorage.getItem(STORAGE_KEYS.apiKey) || '';
+      if (savedKey) { els.apiKeyInput.value = savedKey; updateApiStatus('ready', '金鑰已就緒（本機儲存）'); setApiPanelExpanded(false); }
+      renderHistoryBadge();
+      updateCharCount();
+      loadLocalDatabases();
     })();
   </script>
 </body>
