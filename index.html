@@ -1303,9 +1303,7 @@
             <span class="field-hint">建議點擊「驗證並載入模型」</span>
           </label>
           <select id="modelSelect" class="select-control">
-            <option value="gemini-2.5-flash">gemini-2.5-flash（預設推薦）</option>
-            <option value="gemini-2.5-pro">gemini-2.5-pro</option>
-            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite（預設推薦）</option>
             <option value="__custom__">手動輸入其他模型名稱...</option>
           </select>
           <div class="custom-model-wrap" id="customModelWrap">
@@ -1313,7 +1311,7 @@
               type="text"
               id="customModelInput"
               class="input-control"
-              placeholder="輸入模型 ID，例如 gemini-2.5-flash"
+              placeholder="輸入模型 ID，例如 gemini-3.5-flash-lite"
               spellcheck="false"
             />
           </div>
@@ -1841,7 +1839,7 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
       }
 
       function populateModelSelect(models, preferred) {
-        const prev = preferred || localStorage.getItem(STORAGE_KEYS.model) || 'gemini-2.5-flash';
+        const prev = preferred || localStorage.getItem(STORAGE_KEYS.model) || 'gemini-3.5-flash-lite';
         els.modelSelect.innerHTML = '';
 
         const uniqueModels = Array.from(new Set(models));
@@ -2050,7 +2048,7 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
           localStorage.setItem(STORAGE_KEYS.apiKey, key);
           localStorage.setItem(STORAGE_KEYS.modelsCache, JSON.stringify(usable));
 
-          const preferred = usable.includes('gemini-2.5-flash') ? 'gemini-2.5-flash' : usable[0];
+          const preferred = usable.includes('gemini-3.5-flash-lite') ? 'gemini-3.5-flash-lite' : usable[0];
           populateModelSelect(usable, preferred);
           localStorage.setItem(STORAGE_KEYS.model, getSelectedModel());
 
@@ -2396,8 +2394,14 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
               tip = '你的 API Key 格式可能不正確，請重新複製完整金鑰（以 AIza 開頭）。';
             } else if (code === 401 || code === 403) {
               tip = 'API Key 無效或權限不足，請至 Google AI Studio 確認金鑰狀態。';
-            } else if (code === 404) {
-              tip = `找不到模型「${model}」，請展開上方設定並點擊「驗證並載入模型」切換至目前可用模型。`;
+            } else if (code === 404 || /no longer available/i.test(msg)) {
+              const suggestMatches = (msg.match(/models\/([\w.-]+)/g) || [])
+                .map(s => s.replace(/^models\//, ''))
+                .filter(m => m !== model);
+              const suggested = suggestMatches[0] || '';
+              tip = suggested
+                ? `目前模型「${model}」已停用或未開放新帳號使用，請在上方「Gemini 模型」下拉選單切換為「${suggested}」後再試一次。`
+                : `找不到模型「${model}」或該模型已未開放使用，請在上方「Gemini 模型」下拉選單切換為其他較新的可用模型後再試一次。`;
             } else if (code === 429) {
               tip = '目前免費額度或呼叫頻率暫時達上限，請稍候 1 分鐘再試。';
             } else if (code >= 500) {
@@ -2684,7 +2688,11 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
         if (!Number.isNaN(savedFont)) updateFontSize(savedFont);
 
         // Restore cached models list if any
-        const savedModel = localStorage.getItem(STORAGE_KEYS.model) || 'gemini-2.5-flash';
+        let savedModel = localStorage.getItem(STORAGE_KEYS.model) || 'gemini-3.5-flash-lite';
+        const migratedOldDefault = (savedModel === 'gemini-2.5-flash' || savedModel === 'gemini-2.0-flash');
+        if (migratedOldDefault) {
+          savedModel = 'gemini-3.5-flash-lite';
+        }
         try {
           const cachedModels = JSON.parse(localStorage.getItem(STORAGE_KEYS.modelsCache) || '[]');
           if (Array.isArray(cachedModels) && cachedModels.length > 0) {
@@ -2701,6 +2709,11 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
           }
         } catch {
           // ignore cache parse errors
+        }
+
+        if (migratedOldDefault) {
+          const nextModel = getSelectedModel();
+          if (nextModel) localStorage.setItem(STORAGE_KEYS.model, nextModel);
         }
 
         // Restore API key
