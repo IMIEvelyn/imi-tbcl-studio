@@ -2579,7 +2579,7 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
           displayOutput(cleaned);
           saveHistoryItem(rawNotes, emphasisRaw, cleaned, model);
           runLocalAudit(rawNotes, cleaned);
-          localStorage.setItem(STORAGE_KEYS.apiKey, key);
+          sessionApiKey = key;
           localStorage.setItem(STORAGE_KEYS.model, model);
           updateApiStatus('ready', '金鑰已就緒');
           els.genTimer.textContent = `完成（${((Date.now() - startTs) / 1000).toFixed(1)} 秒）`;
@@ -2616,16 +2616,16 @@ B: 第一名可以拿到一萬塊獎金，參加的人也有好幾種獎品可�
         if (!isCustom) localStorage.setItem(STORAGE_KEYS.model, els.modelSelect.value);
       });
       els.btnSaveKey.addEventListener('click', () => {
-        const key = els.apiKeyInput.value.trim();
-        if (!key) return showToast('請先輸入你的 Gemini API Key', true);
-        localStorage.setItem(STORAGE_KEYS.apiKey, key);
-        const m = getSelectedModel();
-        if (m) localStorage.setItem(STORAGE_KEYS.model, m);
-        updateApiStatus('ready', '金鑰已儲存於本機');
-        showToast('金鑰已安全儲存於本機瀏覽器');
-      });
+  const key = els.apiKeyInput.value.trim();
+  if (!key) return showToast('請先輸入你的 Gemini API Key', true);
+  sessionApiKey = key;
+  const m = getSelectedModel();
+  if (m) localStorage.setItem(STORAGE_KEYS.model, m);
+  updateApiStatus('ready', '金鑰已暫存於本次記憶體');
+  showToast('金鑰僅供本次使用，不會儲存至本機');
+});
       els.btnClearKey.addEventListener('click', () => {
-        localStorage.removeItem(STORAGE_KEYS.apiKey);
+        sessionApiKey = '';
         els.apiKeyInput.value = '';
         updateApiStatus('empty', '尚未設定金鑰');
         showToast('已從本機瀏覽器清除金鑰');
